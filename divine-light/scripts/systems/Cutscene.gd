@@ -14,7 +14,8 @@ extends CanvasLayer
 # ignores input while is_playing(). Screen fades reuse Transition's overlay.
 #
 # Debug: F7 plays data/cutscenes/demo.scene, F8 demo_movie.scene, F9 the Act I
-# finale movie (ActOneFinale.gd) - all on a map.
+# finale movie (ActOneFinale.gd), F10 the fall of Vorath (VorathFall.gd) - all
+# on a map.
 
 signal finished
 
@@ -182,6 +183,8 @@ func _input(event: InputEvent) -> void:
 		play("res://data/cutscenes/demo_movie.scene")
 	elif event.keycode == KEY_F9:
 		_preview_finale()
+	elif event.keycode == KEY_F10:
+		_preview_fall()
 
 
 ## F9: the Act I finale movie (ActOneFinale.gd) for this game's route, then
@@ -192,6 +195,12 @@ func _preview_finale() -> void:
 	await ActOneFinale.play(self)
 	await Transition.fade_in(0.4)
 	release()
+
+
+## F10: the fall of Vorath (VorathFall.gd), then back to the map.
+func _preview_fall() -> void:
+	await VorathFall.play_fall(self)
+	await Transition.fade_in(0.4)
 
 
 # ------------------------------------------------------------------ steps

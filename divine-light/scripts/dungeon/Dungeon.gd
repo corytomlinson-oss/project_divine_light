@@ -908,13 +908,15 @@ func _play_act_two_story() -> void:
 	Transition.change_scene(_data.get("region_scene", OVERWORLD_SCENE_PATH))
 
 
-## The end of the game (28d): the farewell scene in Vorath's chamber, the
-## ending movie (credits, The End), then a save and back to the title.
+## The end of the game (28d): the fall of Vorath (the action movie), the
+## farewell scene in his chamber, the ending movie (credits, The End), then a
+## save and back to the title.
 func _play_ending() -> void:
 	Kingdoms.cleanse("maw")
 	GameManager.story_flags["game_complete"] = true
 	GameManager.dungeon_floor = 0
 	await _after_transition()
+	await VorathFall.play_fall(self)  # the fall of Vorath; leaves the screen black
 	await Cutscene.play("res://data/cutscenes/ending.scene")
 	await EndingMovie.play_ending(self)
 	GameManager.arrival = "threshold"

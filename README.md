@@ -121,7 +121,7 @@ Next: Milestone 22, save/load triggers.
 
 **Playtest pass (2026-10-24, while Cory was away):** a simulated run of the whole main path from the end of Act I to Vorath (about 90 real battles), plus data, map, save/load and screen checks. Fixed: bosses could be stun-locked (and then never changed phase); the equip screen crashed with 6+ items for a slot; the quest log overflowed; there was no revival item (the Phoenix Feather now); the Elixir was worse than a Hi-Potion (now a full restore); Act III and Vorath were too easy and the end-game skills came too late (rebalanced); the Reach stayed grey after the ending (restored tiles). Details in DECISIONS.md.
 
-**What's next:** Cory playtests 25b-30, then the PRs into `main`, then Milestone 31 (the Android APK on the Retroid Pocket 6). Where the finished game differs from the design below, see **As built** right after this section.
+**What's next:** Cory is replaying from a new game on the reworked combat (through Lyra's rescue so far), with each session's balance log checked for tuning; then a PR into `main`, then Milestone 31 (the Android APK on the Retroid Pocket 6). Where the finished game differs from the design below, see **As built** right after this section.
 
 **Dungeon generation — decided (2026-08-06).** Approach is **hybrid: fixed anchor rooms, procedurally generated middle**, built as three layers:
 
@@ -152,7 +152,7 @@ The design sections below are the original plan and are kept as written, except 
 - **Silas uses MP.** Ryn's Qi caps at 6.
 - **Act III's "Void Sentinel" is the Null Sentinel** (the Observatory's escape warden already has that name).
 - **Frank in the Vorath fight acts on his own** after every Vorath turn (Blessing once per fight, Balance's Judgment for about 200, the Final Invoice for 900 under 15% HP) instead of being a menu-controlled 5th member; the battle UI is built for four. His true name is a placeholder until Cory picks one ("Faranoth", `GameManager.FRANK_TRUE_NAME`).
-- **Vorath:** 9000 HP; phase 2 (from 70%) rotates his immunity every turn (fire, ice, lightning, earth, holy); phase 3 (from 40%) brings Frank in, and the Final Unraveling wipes the party 4 turns after one free round.
+- **Vorath:** 5000 HP before the Blighted Maw's area scaling (12,000 in the fight); phase 2 (from 70%) rotates his immunity every turn (fire, ice, lightning, earth, holy); phase 3 (from 40%) brings Frank in, and the Final Unraveling wipes the party 4 turns after one free round.
 - **Bosses can't be stun-locked:** after losing a turn to a stun, a boss shrugs off stuns for its next two turns, and it still changes phase on time.
 - **Armor-set looks:** every full set swaps the hero into its own hand-drawn form (24x32 sprite), escalating from Act I (geared up) through Act II (heavier, elemental) to Act III (the full transformation: Vael's winged champion, Ryn's flame-haired ki master, Lyra's star-robed conduit, Silas's horned reaper).
 - **Set bonuses stack:** completing a set masters its bonus for good, so a hero keeps every bonus they've earned; their look is the strongest set they've mastered, kept until they master the next one.

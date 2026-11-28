@@ -25,6 +25,8 @@ Retro SNES-style turn-based RPG for the Retroid Pocket 6 (Android). Godot 4.7, G
 
 **Try it (quickest route to the new content):** an Act I-complete save -> the north pass above the Cathedral (Nordveil), then the west road (Duskara), then the east road (Selavon), then the road south of the Guild into the Blighted Reach. Expected levels by formula: Nordveil ~7-9, Duskara ~9-11, Selavon ~11-13, Act III ~14-21. Things worth checking: sliding ice / frozen chests (Lyra in Fire stance), fire floors + levers, flood water + lightning rods, set looks, the victory scenes, Vorath's phases and Frank's revelation, the ending.
 
+**On the device (2026-11-28):** first APK installed on the Retroid Pocket 6 and runs. Face buttons now follow the printed Nintendo labels (A right = confirm, B bottom = cancel, X top = item shortcut, Y left = defend / map): Godot names buttons by Xbox position, so `project.godot` binds confirm to button 1, cancel 0, item 3, defend/map 2. Export: `export_presets.cfg` (Android, arm64, debug-signed, package `com.divinelight.game`, `include_filter` `data/*` for the `.scene` files) -> `build/divine_light.apk` (git-ignored): `Godot_v4.7-stable_win64_console.exe --headless --path divine-light --export-debug Android ../build/divine_light.apk`, then `adb install -r build/divine_light.apk` and `adb shell monkey -p com.divinelight.game -c android.intent.category.LAUNCHER 1`. ETC2/ASTC import is on (Android requires it).
+
 **For 31 (the APK), collected from the milestone notes:**
 - `.scene` files aren't Godot resources: add `*.scene` to Export -> Resources -> "Filters to export non-resource files" (19a).
 - Give the suspend save its real test: Home, app switching, the OS killing a backgrounded app (22b).

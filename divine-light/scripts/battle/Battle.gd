@@ -917,6 +917,11 @@ func _input(event: InputEvent) -> void:
 			_debug_level_all(-1)
 		elif event.keycode == KEY_F3:
 			_debug_auto_win()
+	# F3 on a gamepad (the Retroid has no F keys): hold L1 + R1, press Select.
+	elif event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_BACK \
+			and Input.is_joy_button_pressed(event.device, JOY_BUTTON_LEFT_SHOULDER) \
+			and Input.is_joy_button_pressed(event.device, JOY_BUTTON_RIGHT_SHOULDER):
+		_debug_auto_win()
 
 
 func _process(delta: float) -> void:

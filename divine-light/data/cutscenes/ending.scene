@@ -1,10 +1,12 @@
 # Vorath has fallen (Milestone 28d). In his chamber, the party and Frank -
-# whose true name the world has finally heard. Then the ending movie.
+# whose true name the world has finally heard. It follows the fall of Vorath
+# (VorathFall.gd), which leaves the screen black; then the ending movie.
 
 spawn {a1} {a1} at ~-1,1 facing up
 spawn {a2} {a2} at ~1,1 facing up
 spawn {a3} {a3} at ~0,2 facing up
 spawn frank frank at ~0,-1 facing down
+fade in 1
 narrate The last of the void bleeds out of the chamber. Somewhere far above, for the first time in an age, the sky is clear.
 emote frank note
 say Frank: It's done. The cycle turns again - clean, the way it was meant to.

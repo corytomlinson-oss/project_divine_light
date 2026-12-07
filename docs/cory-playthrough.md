@@ -20,6 +20,9 @@ The game writes a balance log for every session. Claude pulls it off the Retroid
 - [ ] **A failed Run costs the round (NEW):** when Run fails, nobody in the party acts and every enemy gets a turn. Fair, or too harsh?
 - [ ] **Act II side quests open on arrival (NEW):** in Nordveil, Duskara, and Selavon, the two optional quests are offered the first time you reach the town, before the boss. Their givers (the woodcutter, the weaver, the sailor) are out in the bad weather now too. The hunts were tuned for after the boss, so expect them to be tougher if you do them first. Too tough?
 
+- [ ] **Half as many dungeon fights (NEW):** your logs showed a fight every 5 to 6 seconds in dungeons, and you ran from 81 of 113 in Act II. Now they come about half as often and give 1.5x XP and gold. Better? Still too many, or too few?
+- [ ] **Tougher bosses (NEW):** the Act II and III bosses and stair guards have 40% more HP and 10% more attack (Vorath 20% more HP). Every boss so far fell in 3 to 8 rounds with the party above 75% HP. The First Mate and the Drowned Admiral are your first test. Note how many rounds they take and how close it gets.
+
 ## 2. On the Retroid Pocket 6
 
 - [ ] **Buttons:** every menu, battle, and cutscene uses A to confirm and B to go back. Anything that feels backwards?

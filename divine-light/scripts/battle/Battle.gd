@@ -1183,7 +1183,31 @@ func _attempt_escape() -> void:
 		BalanceLog.battle_end("escaped", _party, 0, 0)
 		Transition.change_scene(GameManager.current_scene_path)
 	else:
-		message_label.text = "Couldn't escape!"
+		_escape_failed()
+
+
+## A failed Run costs the whole party its round (Cory, 2026-12-06: retrying
+## Run until it worked was free): nobody acts, and the enemies get their turns.
+func _escape_failed() -> void:
+	for member in _party:
+		member.queued_action = ""
+	state = State.RESOLVING
+	_party_acting = -1
+	_menu_state = MenuState.MAIN
+	action_menu.visible = false
+	command_title.text = ""
+	_turn_queue = []
+	for enemy in _enemies:
+		if enemy.is_alive():
+			_turn_queue.append(enemy)
+			if enemy.boss_phase <= enemy.extra_actions_max_phase:
+				for k in enemy.extra_actions:
+					_turn_queue.append(enemy)
+	_turn_queue.sort_custom(func(a, b): return (a.agi - a.agi_debuff) > (b.agi - b.agi_debuff))
+	_update_enemy_ui()
+	BalanceLog.new_round()
+	message_label.text = "Couldn't escape!\nThe enemy closes in."
+	_message_timer = _message_time()
 
 
 func _crit_chance(attacker: Combatant) -> int:

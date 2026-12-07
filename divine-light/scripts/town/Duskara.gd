@@ -103,12 +103,13 @@ const PEOPLE_BEFORE: Array = [
 	{"id": "shopkeeper", "sprite": "shopkeeper", "at": Vector2i(4, 4), "facing": "down"},
 	{"id": "nomad", "sprite": "traveler", "at": Vector2i(8, 11), "facing": "right"},
 	{"id": "guard", "sprite": "guard_b", "at": Vector2i(15, 17), "facing": "up"},
+	# Out in the sand too since Act II's side quests open on arrival (2026-12-06).
+	{"id": "weaver", "sprite": "worker", "at": Vector2i(9, 16), "facing": "up"},
 ]
 const PEOPLE_AFTER: Array = [
 	{"id": "smith", "sprite": "smith", "at": Vector2i(25, 4), "facing": "down"},
 	{"id": "priestess", "sprite": "priestess", "at": Vector2i(17, 9), "facing": "left"},
 	{"id": "child", "sprite": "child_b", "at": Vector2i(24, 15), "facing": "left"},
-	{"id": "weaver", "sprite": "worker", "at": Vector2i(9, 16), "facing": "up"},
 ]
 
 const TALK_BEFORE := {
@@ -124,6 +125,7 @@ const TALK_BEFORE := {
 		"say Nomad: And the golems - stone and sand. Earth magic just sinks into them. Try something else.",
 	],
 	"guard": ["say Guard: The south-west house? Buried to the roof in one night. The family got out through the window."],
+	"weaver": ["say Weaver: Sand in the looms, sand in the thread, sand in my teeth. I keep sweeping anyway."],
 }
 const TALK_AFTER := {
 	"keeper": [

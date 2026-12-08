@@ -214,7 +214,8 @@ const QUESTS := {
 	# dungeon until done (the second step hands over the key), and two
 	# optional ones once it's free - XP, gold and potions, and the second
 	# grants the kingdom's blessing (a permanent party-wide stat boost).
-	# "kingdom" marks an Act II quest; "optional" ones need the kingdom freed.
+	# "kingdom" marks an Act II quest; "optional" ones open with the kingdom
+	# (before or after its boss) and may carry "offer_before" for the first case.
 	# Optional quests (and their hunts) give half the XP of the main path's
 	# (2026-10-29, Cory: doing everything, the party met Vorath at level 28).
 	"frozen_gate": {
@@ -235,6 +236,7 @@ const QUESTS := {
 	"lost_axe": {
 		"name": "The Lost Axe", "dungeon": "frozen_citadel", "kingdom": "nordveil", "part": 2, "optional": true, "giver": "nordveil/woodcutter",
 		"offer": ["say Woodcutter: When the cold broke I went straight back to my old cutting grove... and dropped my grandfather's axe in a drift. West of the river crossing. Would you?"],
+		"offer_before": ["say Woodcutter: The blizzard caught me at my cutting grove and I ran - left my grandfather's axe in a drift. West of the river crossing. Would you look for it?"],
 		"remind": ["say Woodcutter: My axe - in the snow west of the crossing, by the river."],
 		"steps": [
 			{"log": "Find the woodcutter's axe in the snow west of the river crossing.", "fetch": "woodcutter_axe"},
@@ -246,6 +248,10 @@ const QUESTS := {
 		"name": "The White Wolf", "dungeon": "frozen_citadel", "kingdom": "nordveil", "part": 3, "optional": true, "giver": "nordveil/huntress",
 		"offer": [
 			"say Huntress: There's a white wolf in the southern basin - Snowmane, we call him. The Sovereign's cold made him huge and cruel, and it didn't wear off.",
+		],
+		"offer_before": [
+			"say Huntress: There's a white wolf in the southern basin - Snowmane, we call him. The Sovereign's cold made him huge and cruel, and he grows bolder every day the blizzard lasts.",
+			"say Huntress: Bring him down and Nordveil will remember it. The old ones say the land blesses those who protect it.",
 			"say Huntress: Bring him down and Nordveil will remember it. The old ones say the land blesses those who protect it.",
 		],
 		"remind": ["say Huntress: Snowmane hunts the southern basin, west of the road."],
@@ -271,6 +277,7 @@ const QUESTS := {
 	"dye_root": {
 		"name": "Dye-Root", "dungeon": "sunken_sanctum", "kingdom": "duskara", "part": 2, "optional": true, "giver": "duskara/weaver",
 		"offer": ["say Weaver: My looms are back, but no color to weave with. Crimson dye-root grows in the far west of the wastes, past the crossroads. Could you dig me some?"],
+		"offer_before": ["say Weaver: My looms are half buried, but the sand won't win. When it settles I'll need color to weave with - crimson dye-root, far west of the wastes, past the crossroads. Could you dig me some?"],
 		"remind": ["say Weaver: Dye-root - the far west of the wastes, along the road."],
 		"steps": [
 			{"log": "Dig up dye-root in the far west of the Duskara Wastes.", "fetch": "dye_root"},
@@ -281,6 +288,7 @@ const QUESTS := {
 	"dune_stalker": {
 		"name": "The Dune Stalker", "dungeon": "sunken_sanctum", "kingdom": "duskara", "part": 3, "optional": true, "giver": "duskara/guard",
 		"offer": ["say Guard: Something big still prowls the south-western dunes by the Sanctum. A golem the Tyrant left behind, they say - it smashes caravans for no reason at all."],
+		"offer_before": ["say Guard: Something big prowls the south-western dunes by the Sanctum. A golem the Tyrant set loose, they say - it smashes caravans for no reason at all."],
 		"remind": ["say Guard: The Dune Stalker - south-western dunes, near the Sanctum."],
 		"steps": [
 			{"log": "Destroy the Dune Stalker in the south-western dunes.", "hunt": "dune_stalker"},
@@ -304,6 +312,7 @@ const QUESTS := {
 	"sailors_compass": {
 		"name": "The Sailor's Compass", "dungeon": "drowned_fortress", "kingdom": "selavon", "part": 2, "optional": true, "giver": "selavon/sailor",
 		"offer": ["say Sailor: First clear sky in a month and I can't steer by it - lost my compass in the storm, washed up somewhere along the western shore. Find it for me?"],
+		"offer_before": ["say Sailor: The storm threw me overboard and took my compass with it - it washed up somewhere along the western shore. When this sky ever clears, I'll need it. Find it for me?"],
 		"remind": ["say Sailor: My compass - the western shore of the coast, by the road."],
 		"steps": [
 			{"log": "Find the sailor's compass on the coast's western shore.", "fetch": "compass"},
@@ -461,6 +470,7 @@ const QUESTS := {
 	"reef_horror": {
 		"name": "The Reef Horror", "dungeon": "drowned_fortress", "kingdom": "selavon", "part": 3, "optional": true, "giver": "selavon/fisher",
 		"offer": ["say Fisher: The fish are back, but so is something that eats them - a coral-crusted brute east of the pier road. Kill it and the bay is ours again."],
+		"offer_before": ["say Fisher: The storm drove the fish off, and something worse came in with it - a coral-crusted brute east of the pier road. Kill it and the bay is ours again."],
 		"remind": ["say Fisher: The Reef Horror - east of the pier road, on the shore."],
 		"steps": [
 			{"log": "Slay the Reef Horror east of the pier road.", "hunt": "reef_horror"},
@@ -602,9 +612,10 @@ static func is_available(id: String) -> bool:
 	if q.has("kingdom"):  # Act II (26)
 		var kingdom: String = q["kingdom"]
 		if q.get("optional", false):
-			if q.get("anytime", false):  # Act III's last preparations (29)
-				return Kingdoms.is_open(kingdom)
-			return Kingdoms.is_cleansed(kingdom)
+			# Act III's last preparations (29) and, since Cory's 2026-12-06
+			# playthrough, Act II's too: offered as soon as the kingdom is
+			# reachable, before or after its boss, never required.
+			return Kingdoms.is_open(kingdom)
 		var prev2 := _previous(id)
 		return Kingdoms.is_open(kingdom) and not Kingdoms.is_cleansed(kingdom) and not has_key(q["dungeon"]) \
 				and (prev2 == "" or is_done(prev2))
@@ -694,7 +705,10 @@ static func talk(who: String) -> Array:
 		if _gives(id, who) and is_available(id):
 			GameManager.quests[id] = 0
 			Sfx.play("menu_confirm")
-			lines.append_array(QUESTS[id]["offer"])
+			# Optional Act II quests taken before the kingdom is freed tell
+			# their story from the blizzard / sand / storm side ("offer_before").
+			var before: bool = QUESTS[id].has("offer_before") and not Kingdoms.is_cleansed(QUESTS[id]["kingdom"])
+			lines.append_array(QUESTS[id]["offer_before" if before else "offer"])
 			lines.append("narrate New quest: %s." % QUESTS[id]["name"])
 	if lines.is_empty():
 		for id: String in QUESTS:

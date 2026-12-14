@@ -23,6 +23,13 @@ The game writes a balance log for every session. Claude pulls it off the Retroid
 - [ ] **Half as many dungeon fights (NEW):** your logs showed a fight every 5 to 6 seconds in dungeons, and you ran from 81 of 113 in Act II. Now they come about half as often and give 1.5x XP and gold. Better? Still too many, or too few?
 - [ ] **Tougher bosses (NEW):** the Act II and III bosses and stair guards have 40% more HP and 10% more attack (Vorath 20% more HP). Every boss so far fell in 3 to 8 rounds with the party above 75% HP. The First Mate and the Drowned Admiral are your first test. Note how many rounds they take and how close it gets.
 
+## 1b. Fixes from the 2026-12-14 code review (NEW)
+
+- [ ] **Saving at an inn (bug #4, NEW):** stay at an inn and save, pressing A a few extra times on the way. You should pay once, see one save screen, and be able to walk afterwards. (Extra A presses during the inn's black screen used to start more stays and stack save screens, which left the game paused.)
+- [ ] **Fewer dungeon fights, for real this time (NEW):** last week's change only partly reached Act II and the Maw; they were still using Act I's spacing. Fights there should now feel noticeably further apart.
+- [ ] **Back where you were (NEW):** after a fight that starts on ice, a burning floor, or in flood water, you're put back on that spot, not at the floor's entrance.
+- [ ] **Statuses end with the battle (NEW):** a hero poisoned or stunned as the last enemy falls no longer starts the next fight that way.
+
 ## 2. On the Retroid Pocket 6
 
 - [ ] **Buttons:** every menu, battle, and cutscene uses A to confirm and B to go back. Anything that feels backwards?

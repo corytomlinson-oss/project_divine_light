@@ -4,7 +4,8 @@ extends CanvasLayer
 # Milestone 17c's pause / main menu: B (cancel) or Start on the overworld or in
 # a dungeon (Player.gd). Pauses the tree while open; this layer runs anyway
 # (process_mode Always in the scene). Left: a party summary, FF-style. Right:
-# commands - Equip (the Milestone 15 screen, which reopens this menu when it
+# commands - Items / Magic (FieldMenu: potions and healing spells out of
+# battle, 2026-12-06), Equip (the Milestone 15 screen, which reopens this menu when it
 # closes), Map (MapScreen, over this menu), Quests (QuestLog, 24), Save (22a: only on the overworld -
 # never in a dungeon) and Close.
 # The natural home for Formation and Items later.
@@ -58,7 +59,7 @@ func _ready() -> void:
 	_cursor.target = _options[_index]
 	# Gold under the commands (Milestone 20a).
 	var gold_box := Panel.new()
-	gold_box.position = Vector2(244, 64 if not can_save else 74)
+	gold_box.position = Vector2(244, 84 if not can_save else 94)
 	gold_box.size = Vector2(72, 18)
 	add_child(gold_box)
 	var gold := Label.new()
@@ -82,6 +83,8 @@ func _process(_delta: float) -> void:
 	elif Input.is_action_just_pressed("confirm"):
 		Sfx.play("menu_confirm")
 		match _options[_index].name:
+			"Items": _open_field("items")
+			"Magic": _open_field("magic")
 			"Equip": _open_equip()
 			"Status": _open_status()
 			"Map": _open_map()
@@ -110,6 +113,19 @@ func _open_map() -> void:
 func _open_status() -> void:
 	set_process(false)
 	await StatusScreen.open(self).closed
+	set_process(true)
+	_opened_frame = Engine.get_process_frames()  # don't re-read the closing press
+
+
+## Items / Magic out of battle (Cory, 2026-12-06): FieldMenu, then the
+## party summary is rebuilt so the new HP / MP show.
+func _open_field(mode: String) -> void:
+	set_process(false)
+	await FieldMenu.open(self, mode).closed
+	for child in _party_window.get_children():
+		child.queue_free()
+	for i in GameManager.party.size():
+		_add_party_row(GameManager.party[i], 5.0 + i * ROW_H)
 	set_process(true)
 	_opened_frame = Engine.get_process_frames()  # don't re-read the closing press
 

@@ -84,12 +84,13 @@ const PEOPLE_BEFORE: Array = [
 	{"id": "shopkeeper", "sprite": "shopkeeper", "at": Vector2i(4, 4), "facing": "down"},
 	{"id": "elder", "sprite": "elder", "at": Vector2i(15, 8), "facing": "right"},
 	{"id": "huntress", "sprite": "traveler", "at": Vector2i(8, 11), "facing": "right"},
+	# Out in the blizzard too since Act II's side quests open on arrival (2026-12-06).
+	{"id": "woodcutter", "sprite": "worker", "at": Vector2i(11, 16), "facing": "up"},
 ]
 const PEOPLE_AFTER: Array = [
 	{"id": "smith", "sprite": "smith", "at": Vector2i(25, 4), "facing": "down"},
 	{"id": "priestess", "sprite": "priestess", "at": Vector2i(17, 9), "facing": "left"},
 	{"id": "child", "sprite": "child_b", "at": Vector2i(26, 16), "facing": "left"},
-	{"id": "woodcutter", "sprite": "worker", "at": Vector2i(11, 16), "facing": "up"},
 ]
 
 const TALK_BEFORE := {
@@ -108,6 +109,7 @@ const TALK_BEFORE := {
 		"say Huntress: Thorny violet brambles grow wherever his cold settles. Nothing cuts them. Nothing burns them.",
 		"say Huntress: There's a valley west of the river I used to hunt. The brambles have it sealed up tight now.",
 	],
+	"woodcutter": ["say Woodcutter: Every log freezes to the axe before I can split it. Not that I have my good axe..."],
 }
 const TALK_AFTER := {
 	"captain": [

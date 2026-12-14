@@ -326,6 +326,12 @@ var _skill_element := ""
 var _weak_hit := false
 var _immune_hit := false
 # The Vorath fight (28c)
+# Act II / III bosses and guards: (HP, ATK) on top of AREA_SCALE (2026-12-06).
+# Vorath gets less HP: his phase 3 is a 4-turn race against the Unraveling.
+const BOSS_TOUGHEN := Vector2(1.4, 1.1)
+const VORATH_TOUGHEN := Vector2(1.2, 1.1)
+# Random fights inside dungeons, which come half as often since 2026-12-06.
+const DUNGEON_XP_MULT := 1.5
 const UNRAVEL_TURNS := 4  # Vorath turns in phase 3 before the Final Unraveling lands
 var _frank_joined := false
 var _frank_sprite: AnimatedSprite2D = null
@@ -430,7 +436,7 @@ func _generate_encounter() -> Array:
 			boss_id = LOCATION_BOSSES.get(GameManager.current_location, "")
 		var boss_data: Dictionary = EnemyData.BOSSES.get(boss_id, {})
 		if not boss_data.is_empty():
-			var boss: Combatant = _build_enemy(boss_data)
+			var boss: Combatant = _build_enemy(boss_data.merged({"is_boss": true}))
 			boss.is_boss = true
 			boss.phase_hp_thresholds = boss_data.get("phase_hp_thresholds", []).duplicate()
 			return [boss]
@@ -454,11 +460,12 @@ func _build_enemy(data: Dictionary) -> Combatant:
 	e.xp_reward = int(data["xp"])
 	var prescaled: bool = data.get("scaled", false)  # resumed from a suspend
 	if data.get("party_scale", false) and not prescaled:
-		# An Act I rescue boss (2026-11-01): +200% HP and +7 ATK per hero
-		# past the first, like the Act I hunts.
+		# An Act I rescue boss (2026-11-01): HP and ATK per hero past the
+		# first. Raised 2026-12-06 from +200% / +7 (the Shadow Lord fell to
+		# three heroes at 93/71/100% HP in Cory's device log).
 		var extra := maxi(0, _party.size() - 1)
-		e.max_hp = roundi(e.max_hp * (1.0 + 2.0 * extra))
-		e.atk += 7 * extra
+		e.max_hp = roundi(e.max_hp * (1.0 + 3.0 * extra))
+		e.atk += 9 * extra
 	var kit: Dictionary = EnemyData.kit(e.display_name)
 	e.abilities = kit.get("abilities", [])
 	e.attack_mods = kit.get("attack", {})
@@ -482,6 +489,12 @@ func _build_enemy(data: Dictionary) -> Combatant:
 	if not prescaled:
 		e.max_hp = roundi(e.max_hp * scale.x)
 		e.atk = roundi(e.atk * scale.y)
+		# Act II / III bosses and stair guards (2026-12-06): every one fell in
+		# 3-8 rounds with the party at 75-100% HP in Cory's device logs.
+		if data.get("is_boss", false) and scale.x > 1.0:
+			var tough: Vector2 = VORATH_TOUGHEN if e.display_name == "Vorath" else BOSS_TOUGHEN
+			e.max_hp = roundi(e.max_hp * tough.x)
+			e.atk = roundi(e.atk * tough.y)
 	e.int_stat = roundi(e.int_stat * scale.y)  # from the kit, so always
 	e.hp = e.max_hp
 	return e
@@ -1183,7 +1196,31 @@ func _attempt_escape() -> void:
 		BalanceLog.battle_end("escaped", _party, 0, 0)
 		Transition.change_scene(GameManager.current_scene_path)
 	else:
-		message_label.text = "Couldn't escape!"
+		_escape_failed()
+
+
+## A failed Run costs the whole party its round (Cory, 2026-12-06: retrying
+## Run until it worked was free): nobody acts, and the enemies get their turns.
+func _escape_failed() -> void:
+	for member in _party:
+		member.queued_action = ""
+	state = State.RESOLVING
+	_party_acting = -1
+	_menu_state = MenuState.MAIN
+	action_menu.visible = false
+	command_title.text = ""
+	_turn_queue = []
+	for enemy in _enemies:
+		if enemy.is_alive():
+			_turn_queue.append(enemy)
+			if enemy.boss_phase <= enemy.extra_actions_max_phase:
+				for k in enemy.extra_actions:
+					_turn_queue.append(enemy)
+	_turn_queue.sort_custom(func(a, b): return (a.agi - a.agi_debuff) > (b.agi - b.agi_debuff))
+	_update_enemy_ui()
+	BalanceLog.new_round()
+	message_label.text = "Couldn't escape!\nThe enemy closes in."
+	_message_timer = _message_time()
 
 
 func _crit_chance(attacker: Combatant) -> int:
@@ -3148,6 +3185,12 @@ func _tick_dot() -> void:
 	_update_ui()
 
 
+## Fighting inside a dungeon (any floor, Act I to III), not on a region map.
+func _in_dungeon() -> bool:
+	var where := GameManager.base_location(GameManager.current_location)
+	return Kingdoms.DUNGEON_SCENES.has(where) or ActOne.DUNGEONS.has(where.trim_suffix("_escape"))
+
+
 func _end_battle(victory: bool) -> void:
 	BalanceLog.end_action(message_label.text)
 	state = State.BATTLE_OVER
@@ -3166,6 +3209,9 @@ func _end_battle(victory: bool) -> void:
 			if e.is_boss:
 				GameManager.defeated_bosses[GameManager.current_location] = true
 				GameManager.autosave_pending = true  # saved back on the map (22a)
+		if _in_dungeon() and not _enemies.any(func(c: Combatant) -> bool: return c.is_boss):
+			total_xp = roundi(total_xp * DUNGEON_XP_MULT)
+			total_gold = roundi(total_gold * DUNGEON_XP_MULT)
 		for member in _party:
 			var level_before: int = member.level
 			if member.gain_xp(total_xp):

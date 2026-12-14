@@ -769,9 +769,12 @@ func encounter_steps() -> Vector2i:
 	if _dungeon_done():
 		return Vector2i(50, 100)
 	var kingdom: String = _data.get("kingdom", "")
+	# Halved 2026-12-06: Cory's device logs showed a fight every ~5-6 s of
+	# walking and 81 of 113 Act II dungeon fights fled. Each fight here gives
+	# DUNGEON_XP_MULT x XP and gold (Battle._end_battle) to keep the pace.
 	if kingdom in Kingdoms.ORDER:
-		return Vector2i(14, 26)
-	return Vector2i(12, 22) if kingdom == "maw" else Vector2i(10, 20)  # the Maw: 2026-10-29 too
+		return Vector2i(28, 44)
+	return Vector2i(24, 40) if kingdom == "maw" else Vector2i(20, 36)  # the Maw: 2026-10-29 too
 
 
 ## Once per dungeon, the moment it becomes safe.

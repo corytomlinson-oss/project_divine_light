@@ -216,11 +216,18 @@ func _write(path: String, data: Dictionary) -> bool:
 	var dir := DirAccess.open("user://")
 	if dir and not dir.dir_exists("saves"):
 		dir.make_dir("saves")
-	var file := FileAccess.open(path, FileAccess.WRITE)
+	# Written to a .tmp first and then renamed over the save: opening the save
+	# itself for writing empties it, so the app being killed mid-write (Android)
+	# used to leave that slot empty.
+	var tmp := path + ".tmp"
+	var file := FileAccess.open(tmp, FileAccess.WRITE)
 	if file == null:
 		return false
 	file.store_string(JSON.stringify(data))
-	return true
+	file.close()
+	if file.get_error() != OK:
+		return false
+	return DirAccess.rename_absolute(tmp, path) == OK
 
 
 ## Everything a save holds, as of now.

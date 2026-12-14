@@ -113,6 +113,34 @@ func aura() -> String:
 	return "" if aura_cycle.is_empty() else String(aura_cycle[aura_index % aura_cycle.size()])
 
 
+## Statuses, buffs and stances of the moment end with the battle (they used
+## to carry into the next fight: a hero stunned or poisoned as the last enemy
+## fell lost their first turn or kept ticking there). Lyra's stance and the
+## row stay - those are choices, not effects.
+func clear_battle_state() -> void:
+	is_stunned = false
+	stun_rounds = 0
+	defending = false
+	def_buff = 0
+	def_buff_rounds = 0
+	atk_buff = 0
+	atk_buff_rounds = 0
+	agi_debuff = 0
+	agi_debuff_rounds = 0
+	taunt_rounds = 0
+	sanctuary = false
+	burn_rounds = 0
+	burn_power = 0
+	poison_rounds = 0
+	poison_power = 0
+	bleed_rounds = 0
+	bleed_power = 0
+	evasion_rounds = 0
+	hidden_rounds = 0
+	accuracy_debuff_rounds = 0
+	silence_rounds = 0
+
+
 func is_alive() -> bool:
 	return not is_ko
 
@@ -128,8 +156,9 @@ func gain_xp(amount: int) -> bool:
 	var leveled := false
 	while xp >= xp_to_next:
 		xp -= xp_to_next
+		var before := level
 		level_up()
-		leveled = true
+		leveled = leveled or level > before  # nothing at the level cap
 	return leveled
 
 
@@ -146,8 +175,9 @@ func level_up() -> void:
 	int_stat += g.get("int", 0)
 	res_stat += g.get("res", 0)
 	agi      += g.get("agi", 0)
-	hp = max_hp
-	mp = max_mp
+	if not is_ko:  # a fallen hero stays down (and at 0 HP) until revived
+		hp = max_hp
+		mp = max_mp
 
 
 func level_down() -> void:

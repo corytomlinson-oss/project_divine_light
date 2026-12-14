@@ -34,7 +34,12 @@ var _cursor := MenuCursor.new()
 ## Opens the menu over the current map and pauses the game. `player` is where
 ## the map resumes from if a screen like Equip is opened from the menu.
 static func open(player: Node2D, start_index: int = 0) -> void:
+	# Only ever one: a second menu read the same presses, so one Potion healed
+	# twice and one Save wrote twice.
+	if player.get_tree().get_first_node_in_group("pause_menu") != null:
+		return
 	var menu: PauseMenu = load("res://scenes/menu/PauseMenu.tscn").instantiate()
+	menu.add_to_group("pause_menu")
 	menu._player = player
 	menu._index = start_index
 	player.get_tree().current_scene.add_child(menu)
@@ -143,6 +148,8 @@ func _close() -> void:
 
 
 func _open_equip() -> void:
+	# Ignore input for the fade-out: B here used to unpause the map mid-transition.
+	set_process(false)
 	GameManager.pending_spawn_position = _player.position
 	GameManager.has_pending_spawn = true
 	GameManager.reopen_pause_menu = true

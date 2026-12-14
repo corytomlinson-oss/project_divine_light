@@ -29,10 +29,15 @@ var _opened_frame := 0
 ## Opens over the current scene, pausing it, and returns the chosen slot (or
 ## -1). In save mode the save has already been made when this returns.
 static func open(from: Node, mode: String) -> int:
+	var tree := from.get_tree()
+	# Never two at once: each restores the pause state it found, so a second
+	# menu opened over the first left the game paused for good (bug #4).
+	if tree.get_first_node_in_group("save_menu") != null:
+		return -1
 	var menu := SaveMenu.new()
 	menu._mode = mode
 	menu.process_mode = Node.PROCESS_MODE_ALWAYS
-	var tree := from.get_tree()
+	menu.add_to_group("save_menu")
 	var was_paused := tree.paused
 	tree.current_scene.add_child(menu)
 	tree.paused = true

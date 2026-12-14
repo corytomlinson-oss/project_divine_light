@@ -354,6 +354,8 @@ var _victory := false
 func _ready() -> void:
 	_option_labels = action_menu.get_children()
 	_party = GameManager.party
+	for member: Combatant in _party:
+		member.clear_battle_state()
 	add_child(_cursor)
 	command_window.add_child(_scroll_hint)
 	add_child(_advance_hint)
@@ -554,6 +556,7 @@ func _window_bar(parent: Control, pos: Vector2, width: float, color: Color) -> C
 	fill.position = pos
 	fill.size = Vector2(width, 3)
 	fill.color = color
+	fill.set_meta("track", track)
 	parent.add_child(fill)
 	return fill
 
@@ -1533,11 +1536,13 @@ func _execute_next_turn() -> void:
 			enemy.defending = false
 		_tick_buffs()
 		_tick_dot()
-		if _foes_defeated():
-			_end_battle(true)
-			return
+		# The party's wipe first: poison taking the last hero and the last enemy
+		# in the same tick used to count as a victory with everyone down.
 		if _party.filter(func(c): return c.is_alive()).is_empty():
 			_end_battle(false)
+			return
+		if _foes_defeated():
+			_end_battle(true)
 			return
 		_begin_selection()
 		return
@@ -1869,6 +1874,12 @@ func _do_attack(member: Combatant) -> void:
 
 
 func _do_skill(member: Combatant, skill: Dictionary) -> void:
+	# Checked again here, not only when picked: a faster Entropy Shade can drain
+	# the MP (or Qi) in between, and the skill used to fire anyway into negative MP.
+	var have: int = member.mp if skill["cost_type"] == "mp" else member.qi
+	if have < int(skill["cost"]):
+		message_label.text = "%s doesn't have enough %s for %s!" % [member.display_name, "MP" if skill["cost_type"] == "mp" else "Qi", skill["name"]]
+		return
 	if skill["cost_type"] == "mp":
 		member.mp -= int(skill["cost"])
 	else:
@@ -2881,6 +2892,8 @@ func _summon(summoner: Combatant, group: Array) -> void:
 		if sprite != null:
 			sprite.queue_free()
 	for node: Control in _enemy_labels + _enemy_hp_bars:
+		if node.has_meta("track"):  # the bar's dark track, left behind otherwise
+			node.get_meta("track").queue_free()
 		node.queue_free()
 	_setup_enemy_ui()
 	for i in _enemies.size():
@@ -3235,6 +3248,10 @@ func _end_battle(victory: bool) -> void:
 	else:
 		Music.stop(1.0)
 		message_label.text = "The party has fallen..."
+		# Game over: no suspend save from here (it used to save a fully fallen
+		# party on the map, skipping the game over), and an older one goes too.
+		GameManager.in_game = false
+		GameManager.discard_suspend()
 		BalanceLog.battle_end("lost", _party, 0, 0)
 
 

@@ -336,7 +336,9 @@ func _generate_and_build() -> void:
 	# A saved spot that isn't floor anymore (a save from before the rooms got
 	# bigger lands somewhere else in the new layout) falls back to the entrance.
 	var saved_cell: Vector2i = _tile_map.local_to_map(GameManager.pending_spawn_position)
-	if GameManager.has_pending_spawn and tiles.get(saved_cell, "") == DungeonGenerator.FLOOR \
+	# Ice, fire and flood water are floor too: a fight started while wading
+	# used to send you back to the floor's entrance.
+	if GameManager.has_pending_spawn and tiles.get(saved_cell, "") in [DungeonGenerator.FLOOR, ICE, FIRE, WATER] \
 			and not is_blocked(saved_cell):
 		_player.snap_to(GameManager.pending_spawn_position)
 	else:
@@ -915,9 +917,6 @@ func _play_act_two_story() -> void:
 ## farewell scene in his chamber, the ending movie (credits, The End), then a
 ## save and back to the title.
 func _play_ending() -> void:
-	Kingdoms.cleanse("maw")
-	GameManager.story_flags["game_complete"] = true
-	GameManager.dungeon_floor = 0
 	await _after_transition()
 	await VorathFall.play_fall(self)  # the fall of Vorath; leaves the screen black
 	await Cutscene.play("res://data/cutscenes/ending.scene")
@@ -926,6 +925,12 @@ func _play_ending() -> void:
 	GameManager.current_scene_path = "res://scenes/overworld/Reach.tscn"
 	GameManager.current_location = "reach"
 	GameManager.has_pending_spawn = false
+	# Only now (the movies don't read them): a suspend during the movies
+	# (Android killing the app) resumes on the throne floor with the Maw not yet
+	# free, so the ending plays again instead of being lost.
+	Kingdoms.cleanse("maw")
+	GameManager.story_flags["game_complete"] = true
+	GameManager.dungeon_floor = 0
 	GameManager.autosave()
 	Transition.change_scene("res://scenes/title/Title.tscn")
 

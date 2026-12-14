@@ -14,6 +14,12 @@ var _steps_to_encounter: int = 0
 ## "down" / "up" / "left" / "right". Left has no art of its own - it plays the
 ## "side" animations (drawn facing right) with flip_h.
 var _facing: String = "down"
+## True while an A-press interaction (talking, the inn, a shop, a chest) is
+## still running. The inn fades and waits between its prompts with no scene
+## playing, and a second A at the inn door there started a second stay and a
+## second save menu on top of the first, which left the tree paused (Cory's
+## playthrough bug #4). Lives on the Player, so a scene change clears it.
+var _interacting: bool = false
 @onready var _tile_map: TileMapLayer = get_parent()
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -29,7 +35,10 @@ func _ready() -> void:
 			_sprite.sprite_frames = load(path)
 		_sprite.material = SetLooks.material_for(GameManager.party[0])  # armor set look (25b)
 		_sprite.sprite_frames = SetLooks.frames_for(GameManager.party[0], _sprite.sprite_frames)  # Act III form
-	_reset_encounter_counter()
+	# Deferred: the map's _ready runs after this one, and a dungeon only knows
+	# its kingdom and whether it's cleared by then (rolled early, every dungeon
+	# got Act I's spacing).
+	_reset_encounter_counter.call_deferred()
 	# Deferred: by then the map has put the player in place (Milestone 22a).
 	GameManager.autosave_if_pending.call_deferred()
 	if GameManager.reopen_pause_menu:
@@ -63,8 +72,11 @@ func _process(delta: float) -> void:
 			_handle_input()
 			if _moving:
 				position = position.move_toward(_target, step - left_to_go)
-	elif Cutscene.is_playing():
-		pass  # a cutscene is moving the player; no input until it ends
+	elif Cutscene.is_playing() or _interacting or Transition.is_busy():
+		# Transition.is_busy(): the tree runs again during the fade-in, and B or
+		# Start there opened a second pause menu next to the one coming back from
+		# Equip.
+		pass  # a cutscene or an interaction is running; no input until it ends
 	elif Input.is_action_just_pressed("cancel") or Input.is_action_just_pressed("pause"):
 		# B or Start opens the pause menu (Milestone 17c). Lives here, not in
 		# Overworld.gd/Dungeon.gd, since Player.gd is shared by every map.
@@ -86,7 +98,10 @@ func _interact() -> void:
 	var front: Vector2i = _tile_map.local_to_map(position) + dirs[_facing]
 	var map_root: Node = _tile_map.get_parent()
 	if map_root.has_method("interact"):
-		map_root.interact(front, _facing)
+		_play_anim("idle")
+		_interacting = true
+		await map_root.interact(front, _facing)
+		_interacting = false
 
 
 ## Back from a screen the pause menu opened (Equip): show the menu again once
@@ -237,6 +252,9 @@ func _check_encounter() -> void:
 	# with its boss beaten and every chest open).
 	var map_root: Node = _tile_map.get_parent()
 	if map_root is Town or (map_root.has_method("is_safe") and map_root.is_safe()):
+		return
+	# A guard, hunt target or boss this step already started its own scene.
+	if Cutscene.is_playing() or Transition.is_busy():
 		return
 	_steps_to_encounter -= 1
 	if _steps_to_encounter <= 0:

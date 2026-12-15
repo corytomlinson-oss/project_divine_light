@@ -315,9 +315,9 @@ All four in `assets/audio/source/build_music.py` -> `assets/audio/music/<name>.w
 ## Milestone 24 — Act I side quests
 
 Made with the milestone, like 23's chests (`assets/sprites/source/build_quest_art.py`):
-- [x] **Grey Fang** (hunt target) — Blighted Wolf recolor: ash-pale fur, red glow. `enemies/grey_fang.png`
-- [x] **Wreck Ghoul** (hunt target) — Corrupted Farmer recolor: moss-rotted clothes, red eyes. `enemies/wreck_ghoul.png`
-- [x] **Cutpurse** (hunt target) — Shadow Thief recolor: leather and a red scarf. `enemies/cutpurse.png`
+- [x] **Grey Fang** (hunt target) — hand-placed since Milestone 33 (32x32, `build_act1_hunts.py`; a Blighted Wolf recolor before): a gaunt ash-grey wolf, hackles up, jaws open, a torn ear. `enemies/grey_fang.png`
+- [x] **Wreck Ghoul** (hunt target) — hand-placed since Milestone 33 (32x32; a Corrupted Farmer recolor before): a dead farmer in moss-rotted overalls and a torn straw hat, pitchfork raised, dripping rot. `enemies/wreck_ghoul.png`
+- [x] **Cutpurse** (hunt target) — hand-placed since Milestone 33 (32x32; a Shadow Thief recolor before): patched leathers, a hood and red scarf, a knife low and the shopkeeper's iron-banded strongbox under his arm. `enemies/cutpurse.png`
 - [x] **Silverleaf patch** (2 shimmer frames) and **wrecked cart** — hand-placed 16x16, `quest_props.png`
 
 ## Act I finale movie

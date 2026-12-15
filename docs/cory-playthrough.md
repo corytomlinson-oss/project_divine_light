@@ -113,6 +113,17 @@ The rest of Milestone 33. These three are things to look at (and listen to) when
 - [ ] **The shorter epilogue (NEW):** ~32 s instead of ~60: the three kingdoms at dawn (the skylines drift now), the four walking home to Verdance while Frank walks into the light, then the title, credits and The End. The void shot was cut, since the defeat movie already ends on it.
   - ![Epilogue frames](../previews/m33/epilogue.png)
 
+## 1h. New enemy art: the Act I side-quest monsters (Milestone 33, NEW)
+
+The last three recolors, redrawn at your request. A little bigger than regular enemies since you fight them alone, but small enough to stand on the forest map (the bottom of each picture shows them there).
+
+- [ ] **Grey Fang (NEW):** the wolf in the farmer's field: gaunt and ash-grey, hackles up, jaws open, a torn ear.
+  - ![Grey Fang](../previews/m33/grey_fang.png)
+- [ ] **Wreck Ghoul (NEW):** at the smith's wrecked cart: a dead farmer in moss-rotted overalls and a torn straw hat, pitchfork raised, dripping rot.
+  - ![Wreck Ghoul](../previews/m33/wreck_ghoul.png)
+- [ ] **Cutpurse (NEW):** on the ravine road: a hooded thief with a red scarf over his face, a knife held low and the shopkeeper's strongbox under his arm.
+  - ![Cutpurse](../previews/m33/cutpurse.png)
+
 ## 2. On the Retroid Pocket 6
 
 - [ ] **Buttons:** every menu, battle, and cutscene uses A to confirm and B to go back. Anything that feels backwards?

@@ -21,14 +21,17 @@ extends ActOneFinale
 #
 # Start or F3 skips. F10 previews it on any map (Cutscene.gd).
 
-const T_LOOM := 3.2
+# Shot starts, on the bar lines of the movie's own track ("vorath_fall" in
+# build_music.py: 160 BPM, 1.5s a bar); the freeze frame lands near bar 25
+# (37.5s), where the track is cut.
+const T_LOOM := 3.0
 const T_VAEL := 7.5
 const T_RYN := 12.0
-const T_LYRA := 16.0
-const T_SILAS := 20.5
-const T_FRANK := 24.5
-const T_FINAL := 32.5
-const T_OVER := 43.5
+const T_LYRA := 16.5
+const T_SILAS := 21.0
+const T_FRANK := 25.5
+const T_FINAL := 33.0
+const T_OVER := 44.0
 
 const FLOOR := 154.0
 const CHEST := Vector2(80, 74)     # where blows land on Vorath
@@ -108,7 +111,7 @@ func _local(at: Vector2) -> Vector2:
 
 func _run() -> void:
 	await get_tree().process_frame
-	Music.play("vorath")
+	Music.play("vorath_fall", "vorath")
 	_start_ms = Time.get_ticks_msec()
 	Transition.fade_in(0.4)
 	await _the_light()
@@ -547,7 +550,7 @@ func _frank_and_the_end() -> void:
 	_show(_caption, "%s: Not this one, Vorath. This one gets to live." % GameManager.FRANK_TRUE_NAME)
 	var wall := Vector2(150, 92)
 	for i in 10:  # the Unraveling grinds against the wall of light
-		await _at(T_FRANK + 4.0 + i * 0.26)
+		await _at(T_FRANK + 4.0 + i * 0.22)
 		if _skipped:
 			return
 		_pose(frank, "strain" if i % 2 else "ward")
@@ -555,7 +558,7 @@ func _frank_and_the_end() -> void:
 		_fx.burst(wall + Vector2(0, randf_range(-26, 26)), BattleFx.PALETTES["holy"], 12.0, 0.25)
 		_fx.shake(2.5, 0.2)
 		_tear(2)
-	await _at(T_FRANK + 6.8)
+	await _at(T_FRANK + 6.3)
 	if _skipped:
 		return
 	_pose(frank, "spread")  # and throws it back

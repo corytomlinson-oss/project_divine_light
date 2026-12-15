@@ -1,4 +1,4 @@
-# The new ending: the fall of Vorath (in progress)
+# The new ending: the fall of Vorath (done, Milestone 33)
 
 Cory, 2026-11-10: the Act III ending movie is slow and not thematic. He wants an action scene
 showing Vorath's defeat, in a "16-bit" look with real animation, built in pieces across sessions.
@@ -34,9 +34,9 @@ showing Vorath's defeat, in a "16-bit" look with real animation, built in pieces
 | 1 | Painter (`hires.py`) + Vael as the style check (`build_vael_hd.py` -> `assets/movie/vael_hd.png`, preview `previews/hd_vael_v2.png`) | built 2026-11-10; Cory: "love the direction"; not committed |
 | 2 | Ryn, Lyra, Silas at the same size (`build_party_hd.py` -> `ryn_hd.png`, `lyra_hd.png`, `silas_hd.png`; previews `previews/hd_<name>_v1.png`, lineup `previews/hd_party_strikes.png`) | built 2026-11-10; Cory: "heroes look great"; not committed |
 | 3 | Vorath's Void Form + celestial Frank (`build_finale_cast.py` -> `vorath_hd.png` 7x 160x160 facing right, `frank_hd.png` 5x 160x128), the chamber (`build_chamber.py` -> `chamber.png`, 320x180, horizon y=128, vortex at 96,62). Previews `previews/hd_vorath_v1.png`, `hd_frank_v1.png`, `hd_chamber.png`; a mock of the final strike: `previews/hd_scene_mock.png` | built 2026-11-10; Cory: "go"; not committed |
-| 4 | The music track and new sounds (the movie runs on the `vorath` track as a stand-in; cut the new track to the `T_*` times in `VorathFall.gd`: 43.5s, hits at the shot starts, silence at the freeze ~37.2s) | not started |
+| 4 | The music track (`vorath_fall` in `build_music.py`: D minor, 160 BPM, 1.5s bars, 26 bars; the shot times in `VorathFall.gd` moved onto its bar lines: 3.0 / 7.5 / 12.0 / 16.5 / 21.0 / 25.5 / 33.0, over at 44.0; the freeze lands at ~37.1s on the climb's top note and cuts the track) | built 2026-12-15 (Milestone 33); Cory judges by ear |
 | 5 | The movie script: `scripts/cutscene/VorathFall.gd` (extends ActOneFinale), called from `Dungeon._play_ending()` before `ending.scene` (which now starts with `fade in 1`); **F10 previews it on any map** | built 2026-11-10, runs clean end to end (frames checked: `previews/fall_sheet_1.png`, `fall_sheet_2.png`, `fall_final_strike.png`); Cory watched it 2026-11-10: "movie looks good" |
-| 6 | The epilogue (`EndingMovie.gd`) cut down to ~30s with movement, credits, CLAUDE.md / README / DECISIONS.md, commit, PR | not started |
+| 6 | The epilogue (`EndingMovie.gd`) cut to ~32s: the void shot dropped (the defeat movie ends on it), three 3.5s kingdom shots with drifting parallax skylines and rising light, Verdance with Frank walking into the light in the same shot, then the title, four 2s credit lines and The End (frames: `previews/m33/epilogue.png`) | built 2026-12-15 (Milestone 33) |
 
 Frames (eight per sheet, in order):
 - Vael: ready, windup, leap, slash, impact, hold, guard, dash

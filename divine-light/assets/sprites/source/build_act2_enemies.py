@@ -44,23 +44,15 @@ def ramp_recolor(src, dst, dark, light, glow=None, sat_keep=0.25):
 
 
 ICE_DARK, ICE_LIGHT = (36, 60, 104), (214, 236, 252)
+# The regular Act II enemies are hand-placed since Milestone 33: build_act2_regulars.py;
+# the mini-bosses, the Ice Knight and the Act II hunts: build_act2_batch2.py.
 # The Northern Tundra (README "Tundra Kingdom")
-ramp_recolor("shade_wisp", "frost_wraith", (40, 72, 120), (230, 246, 255), glow=(150, 220, 255))
-ramp_recolor("cursed_paladin", "corrupted_knight", (28, 26, 40), (150, 140, 170))
-ramp_recolor("hired_muscle", "tundra_troll", (50, 64, 80), (170, 196, 206))
-ramp_recolor("astral_familiar", "blizzard_hawk", (70, 84, 110), (245, 248, 255), glow=(120, 200, 255))
 # The Frozen Citadel's guard, boss and the boss's summoned knights
-ramp_recolor("cursed_paladin", "frost_warden", ICE_DARK, ICE_LIGHT, glow=(140, 220, 255))
-ramp_recolor("iron_sentinel", "ice_knight", (44, 70, 110), (200, 228, 250), glow=(140, 220, 255))
 # (the kingdom boss's sprite is hand-placed since Milestone 27: build_act2_bosses.py)
 
 # The Duskara Wastes (25c; README "Desert Kingdom")
 SAND_DARK, SAND_LIGHT = (92, 60, 34), (236, 204, 146)
-ramp_recolor("iron_sentinel", "dust_golem", (96, 70, 44), (220, 186, 130))
-ramp_recolor("void_mage", "scorched_mage", (90, 26, 20), (255, 178, 96), glow=(255, 150, 40))
-ramp_recolor("shadow_thief", "dune_marauder", SAND_DARK, SAND_LIGHT)
 # The Sunken Sanctum's guard and boss
-ramp_recolor("hired_muscle", "blazing_sentinel", (110, 30, 16), (255, 196, 96), glow=(255, 120, 30))
 # (the kingdom boss's sprite is hand-placed since Milestone 27: build_act2_bosses.py)
 
 # The Sand Viper: a coiled snake, hand-placed (no Act I enemy reads as one).
@@ -116,29 +108,12 @@ sheet.save(ENEMIES / "sand_viper.png")
 print("wrote sand_viper", sheet.size)
 
 # The Selavon Coast (25d; README "Coastal Kingdom")
-ramp_recolor("shade_wisp", "sea_specter", (20, 70, 80), (170, 240, 230), glow=(140, 255, 220))
-ramp_recolor("hired_muscle", "coral_brute", (110, 50, 60), (250, 160, 150))
-ramp_recolor("void_mage", "tidal_witch", (20, 60, 80), (120, 220, 220), glow=(140, 255, 240))
-ramp_recolor("astral_familiar", "storm_gull", (60, 66, 80), (236, 238, 244), glow=(255, 230, 90))
 # The Drowned Fortress's guard and boss
-ramp_recolor("corrupted_enforcer", "first_mate", (20, 30, 60), (140, 170, 210), glow=(255, 240, 120))
 # (the kingdom boss's sprite is hand-placed since Milestone 27: build_act2_bosses.py)
 
 # Act II side-quest hunts (26)
-ramp_recolor("shadow_thief", "marauder_chief", (110, 30, 30), (240, 190, 120), glow=(255, 220, 90))
-ramp_recolor("blighted_wolf", "snowmane", (110, 130, 170), (250, 252, 255), glow=(150, 220, 255))
-ramp_recolor("iron_sentinel", "dune_stalker", (70, 40, 24), (196, 150, 96), glow=(255, 150, 40))
-ramp_recolor("hired_muscle", "reef_horror", (60, 30, 70), (230, 130, 150), glow=(140, 255, 220))
 
-# Act III (28a; README "The Blighted Maw") - void-touched stand-ins until 30
-ramp_recolor("void_sentinel", "null_sentinel", (20, 16, 28), (150, 140, 170), glow=(220, 150, 255))
-ramp_recolor("corrupted_scholar", "unraveled_soul", (40, 20, 60), (200, 170, 240), glow=(255, 255, 255))
-ramp_recolor("shade_wisp", "entropy_shade", (10, 6, 20), (110, 80, 150), glow=(220, 150, 255))
-ramp_recolor("cursed_paladin", "architect's_thrall", (24, 10, 36), (160, 110, 200), glow=(255, 120, 200))
-ramp_recolor("hollow_warden", "hollow_custodian", (30, 26, 36), (170, 160, 180), glow=(220, 150, 255))
-
-# Act III side-quest hunts (29)
-ramp_recolor("cursed_paladin", "oathbreaker", (16, 16, 22), (150, 150, 170), glow=(255, 120, 200))
-ramp_recolor("cutpurse", "grave_robber", (40, 36, 34), (180, 170, 150), glow=(220, 150, 255))
+# Act III's enemies, the Hollow Custodian and the Act III hunts (28a, 29) are
+# hand-placed since Milestone 33 batch 3: build_act3_enemies.py
 
 # (Vorath is hand-placed since Milestone 30: build_act3_bosses.py)

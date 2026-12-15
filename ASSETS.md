@@ -330,16 +330,16 @@ Made with the milestone, like 23's chests (`assets/sprites/source/build_quest_ar
 Code-made like the Act I assets; the enemy sprites are recolors of Act I enemies until 27 draws them properly.
 - [x] **Tundra tileset** `tilesets/tundra_tiles.png` (`source/build_tundra_tiles.py`) and **Nordveil's town tiles** `nordveil_tiles.png` (`source/build_nordveil_tiles.py`)
 - [x] **Frozen Citadel tileset** `citadel_tiles.png` with sliding ice (`source/build_citadel_tiles.py`)
-- [x] **Enemies:** Frost Wraith, Corrupted Knight, Tundra Troll, Blizzard Hawk hand-placed since 33 (`sprites/source/build_act2_regulars.py`); Frost Warden, Ice Knight still recolors (`build_act2_enemies.py`); the Frozen Sovereign is hand-placed since 27
+- [x] **Enemies:** Frost Wraith, Corrupted Knight, Tundra Troll, Blizzard Hawk hand-placed since 33 (`sprites/source/build_act2_regulars.py`); the Frost Warden (48x48) and Ice Knight hand-placed since 33 batch 2 (`build_act2_batch2.py`); the Frozen Sovereign is hand-placed since 27
 - [x] **Props:** blight brambles, stairs, ice block over a frozen chest (`sprites/source/build_act2_props.py`)
 - [x] **Battle backgrounds:** tundra (aurora over snow), citadel (ice hall) (`ui/source/build_act2_bgs.py`)
 - [x] Music: `tundra` (region; corrupted Nordveil plays it too), `citadel` — Milestone 27
-- [ ] Real sprites for the Frost Warden and Ice Knight (Milestone 33, batch 2)
+- [x] Real sprites for the Frost Warden and Ice Knight (Milestone 33, batch 2)
 
 ## Act II — Duskara (Milestone 25c, stand-ins until 27)
 
 - [x] **Desert, Duskara town and Sunken Sanctum tilesets** (`tilesets/source/build_desert_tiles.py`; the Sanctum's 6th column is burning floor)
-- [x] **Enemies:** Sand Viper (hand-placed), Dust Golem, Scorched Mage, Dune Marauder (hand-placed since 33, `build_act2_regulars.py`), Blazing Sentinel (recolor; `sprites/source/build_act2_enemies.py`); the Burning Tyrant is hand-placed since 27
+- [x] **Enemies:** Sand Viper (hand-placed), Dust Golem, Scorched Mage, Dune Marauder (hand-placed since 33, `build_act2_regulars.py`), Blazing Sentinel (48x48, hand-placed since 33, `build_act2_batch2.py`); the Burning Tyrant is hand-placed since 27
 - [x] **Props:** lever, sealed stone door (`sprites/source/build_act2_props.py`)
 - [x] **Battle backgrounds:** desert, sanctum (`ui/source/build_act2_bgs.py`)
 - [x] Music: `desert` (region; corrupted Duskara plays it too), `sanctum` — Milestone 27
@@ -347,7 +347,7 @@ Code-made like the Act I assets; the enemy sprites are recolors of Act I enemies
 ## Act II — Selavon (Milestone 25d, stand-ins until 27)
 
 - [x] **Coast, Selavon town and Drowned Fortress tilesets** (`tilesets/source/build_coast_tiles.py`; the fortress's 6th column is flood water)
-- [x] **Enemies:** Sea Specter, Coral Brute, Tidal Witch, Storm Gull (hand-placed since 33, `build_act2_regulars.py`), First Mate (recolor); the Drowned Admiral is hand-placed since 27
+- [x] **Enemies:** Sea Specter, Coral Brute, Tidal Witch, Storm Gull (hand-placed since 33, `build_act2_regulars.py`), First Mate (48x48, hand-placed since 33, `build_act2_batch2.py`); the Drowned Admiral is hand-placed since 27
 - [x] **Props:** lightning rod (2 frames)
 - [x] **Battle backgrounds:** coast (storm, sunken hull), fortress (flooded hall)
 - [x] Music: `coast` (region; corrupted Selavon plays it too), `fortress` — Milestone 27
@@ -357,7 +357,7 @@ Code-made like the Act I assets; the enemy sprites are recolors of Act I enemies
 - [x] Six music tracks (see the per-kingdom sections above)
 - [x] **Hand-placed kingdom bosses:** Frozen Sovereign, Burning Tyrant, Drowned Admiral (`sprites/source/build_act2_bosses.py`)
 - [x] Hand-placed sprites for the 11 regular Act II enemies (Milestone 33 batch 1, `build_act2_regulars.py`)
-- [ ] The three mini-bosses, the Ice Knight and the four side-quest hunts (recolors for now; Milestone 33)
+- [x] The three mini-bosses (48x48), the Ice Knight (24x32) and the four side-quest hunts Marauder Chief, Snowmane, Dune Stalker and Reef Horror (40x40, fought alone) (Milestone 33 batch 2, `build_act2_batch2.py`)
 
 ## Act III (Milestone 28, stand-ins until 30)
 

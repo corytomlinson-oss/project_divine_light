@@ -63,6 +63,27 @@ The 11 regular Act II enemies are hand-drawn now instead of recolored Act I mons
 - [ ] **Storm Gull (NEW):** a gull with lightning crackling along its wings (Coast).
   - ![Storm Gull](../previews/m33/storm_gull.png)
 
+## 1e. New enemy art, batch 2 (Milestone 33, NEW)
+
+The Act II mini-bosses (now bigger, like the Act I wardens), the Ice Knight and the four Act II side-quest monsters (also bigger, since you fight them alone). Same as batch 1: check off the ones you like, mark any you'd change as **Issue** with a note.
+
+- [ ] **Frost Warden (NEW):** the Frozen Citadel's guard: pale frost plate, ice crystals growing from the shoulders, a crest of icicles and an ice-crusted halberd.
+  - ![Frost Warden](../previews/m33/frost_warden.png)
+- [ ] **Ice Knight (NEW):** the knights the Frozen Sovereign summons, two at a time: armor of living ice and an ice blade held upright (shown with the Sovereign).
+  - ![Ice Knight](../previews/m33/ice_knight.png)
+- [ ] **Blazing Sentinel (NEW):** the Sunken Sanctum's guard: bronze temple armor fused with a fire spirit, a column of flame for legs, a fireball in one hand and a burning khopesh in the other.
+  - ![Blazing Sentinel](../previews/m33/blazing_sentinel.png)
+- [ ] **First Mate (NEW):** the Drowned Fortress's guard: a drowned duellist lunging with a rapier, a red bandana, a sea-coat with gold epaulettes and lightning in his off hand.
+  - ![First Mate](../previews/m33/first_mate.png)
+- [ ] **Marauder Chief (NEW):** the Duskara side quest: a big bearded raider with a gold-banded headwrap, a heavy scimitar and the stolen Sun Disc on his belt.
+  - ![Marauder Chief](../previews/m33/marauder_chief.png)
+- [ ] **Snowmane (NEW):** the Nordveil side quest: a white wolf the size of a horse, a frosted mane, cold blue eyes, snarling.
+  - ![Snowmane](../previews/m33/snowmane.png)
+- [ ] **Dune Stalker (NEW):** the Duskara side quest: a colossus of fused sandstone, knuckle-walking, a gold sun crest on its brow and burning slit eyes.
+  - ![Dune Stalker](../previews/m33/dune_stalker.png)
+- [ ] **Reef Horror (NEW):** the Selavon side quest: a coral-grown mound with one great eye, a jagged mouth and tentacles, one raised to strike.
+  - ![Reef Horror](../previews/m33/reef_horror.png)
+
 ## 2. On the Retroid Pocket 6
 
 - [ ] **Buttons:** every menu, battle, and cutscene uses A to confirm and B to go back. Anything that feels backwards?

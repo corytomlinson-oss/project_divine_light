@@ -44,17 +44,15 @@ def ramp_recolor(src, dst, dark, light, glow=None, sat_keep=0.25):
 
 
 ICE_DARK, ICE_LIGHT = (36, 60, 104), (214, 236, 252)
-# The regular Act II enemies are hand-placed since Milestone 33: build_act2_regulars.py.
+# The regular Act II enemies are hand-placed since Milestone 33: build_act2_regulars.py;
+# the mini-bosses, the Ice Knight and the Act II hunts: build_act2_batch2.py.
 # The Northern Tundra (README "Tundra Kingdom")
 # The Frozen Citadel's guard, boss and the boss's summoned knights
-ramp_recolor("cursed_paladin", "frost_warden", ICE_DARK, ICE_LIGHT, glow=(140, 220, 255))
-ramp_recolor("iron_sentinel", "ice_knight", (44, 70, 110), (200, 228, 250), glow=(140, 220, 255))
 # (the kingdom boss's sprite is hand-placed since Milestone 27: build_act2_bosses.py)
 
 # The Duskara Wastes (25c; README "Desert Kingdom")
 SAND_DARK, SAND_LIGHT = (92, 60, 34), (236, 204, 146)
 # The Sunken Sanctum's guard and boss
-ramp_recolor("hired_muscle", "blazing_sentinel", (110, 30, 16), (255, 196, 96), glow=(255, 120, 30))
 # (the kingdom boss's sprite is hand-placed since Milestone 27: build_act2_bosses.py)
 
 # The Sand Viper: a coiled snake, hand-placed (no Act I enemy reads as one).
@@ -111,14 +109,9 @@ print("wrote sand_viper", sheet.size)
 
 # The Selavon Coast (25d; README "Coastal Kingdom")
 # The Drowned Fortress's guard and boss
-ramp_recolor("corrupted_enforcer", "first_mate", (20, 30, 60), (140, 170, 210), glow=(255, 240, 120))
 # (the kingdom boss's sprite is hand-placed since Milestone 27: build_act2_bosses.py)
 
 # Act II side-quest hunts (26)
-ramp_recolor("shadow_thief", "marauder_chief", (110, 30, 30), (240, 190, 120), glow=(255, 220, 90))
-ramp_recolor("blighted_wolf", "snowmane", (110, 130, 170), (250, 252, 255), glow=(150, 220, 255))
-ramp_recolor("iron_sentinel", "dune_stalker", (70, 40, 24), (196, 150, 96), glow=(255, 150, 40))
-ramp_recolor("hired_muscle", "reef_horror", (60, 30, 70), (230, 130, 150), glow=(140, 255, 220))
 
 # Act III (28a; README "The Blighted Maw") - void-touched stand-ins until 30
 ramp_recolor("void_sentinel", "null_sentinel", (20, 16, 28), (150, 140, 170), glow=(220, 150, 255))

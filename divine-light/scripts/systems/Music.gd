@@ -17,6 +17,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_player = AudioStreamPlayer.new()
 	_player.volume_db = VOLUME_DB
+	_player.bus = &"Music"  # Settings' music volume (32b)
 	add_child(_player)
 
 

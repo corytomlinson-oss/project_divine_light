@@ -48,7 +48,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if _moving:
-		var step: float = MOVE_SPEED * (1.6 if _sliding else _wade_factor()) * delta
+		var step: float = MOVE_SPEED * (1.6 if _sliding else _wade_factor() * _run_factor()) * delta
 		var left_to_go: float = position.distance_to(_target)
 		if step < left_to_go:
 			position = position.move_toward(_target, step)
@@ -77,10 +77,15 @@ func _process(delta: float) -> void:
 		# Start there opened a second pause menu next to the one coming back from
 		# Equip.
 		pass  # a cutscene or an interaction is running; no input until it ends
-	elif Input.is_action_just_pressed("cancel") or Input.is_action_just_pressed("pause"):
-		# B or Start opens the pause menu (Milestone 17c). Lives here, not in
-		# Overworld.gd/Dungeon.gd, since Player.gd is shared by every map.
+	elif Input.is_action_just_pressed("pause"):
+		# Start opens the pause menu (Milestone 17c; only Start since 32c, when
+		# B became run). Lives here, not in Overworld.gd/Dungeon.gd, since
+		# Player.gd is shared by every map.
 		_open_pause_menu()
+	elif Input.is_action_just_pressed("formation"):
+		_play_anim("idle")
+		Sfx.play("menu_confirm")
+		FormationScreen.open(self)  # Select (32a)
 	elif Input.is_action_just_pressed("map"):
 		_play_anim("idle")
 		Sfx.play("menu_confirm")
@@ -134,6 +139,7 @@ func _handle_input() -> void:
 		dir = Vector2.UP
 
 	if dir == Vector2.ZERO:
+		_sprite.speed_scale = 1.0  # stopped running
 		_play_anim("idle")
 		return
 
@@ -147,6 +153,15 @@ func _handle_input() -> void:
 	_target = next_target
 	_moving = true
 	_play_anim("walk")
+
+
+## Holding B runs (Milestone 32c, Cory: hold B to run, Start for the menu):
+## twice the speed, and the walk cycle plays twice as fast. Wading still
+## slows you; ice ignores it (sliding has its own speed).
+func _run_factor() -> float:
+	var running := Input.is_action_pressed("cancel")
+	_sprite.speed_scale = 2.0 if running else 1.0
+	return 2.0 if running else 1.0
 
 
 ## Flood water (25d) slows you to a wade.

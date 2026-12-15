@@ -163,7 +163,7 @@ The design sections below are the original plan and are kept as written, except 
 - **The Blighted Maw is reached through a portal** in the Blighted Reach, opened by a three-part Portal Key from three required quests (Cory's idea). The Threshold sits at the Reach's edge.
 - **Frank's shop has a fixed stock** (no level-scaled random accessories); kingdom armories and the Threshold sell the higher tiers. After the ending Frank is a faint echo of light who still keeps his stall.
 - **Shrines:** Edenmere's and the freed kingdoms' heal once per dungeon trip; the Threshold's is unlimited.
-- **Menus and controls:** B / Start open the pause menu (Equip, Status, Map, Quests, Save); Y or M opens the map. There's no separate inventory (X) or Formation (Select) screen; rows are swapped in battle only.
+- **Menus and controls:** Start opens the pause menu (Items, Magic, Equip, Formation, Status, Map, Quests, Save, Settings); hold B to run; Select opens Formation (rows swap for free outside battle); Y or M opens the map. Battle has an Auto command (B stops it) and a battle speed in Settings (Milestone 32).
 - **Dialogue has name tags, no portraits.**
 - **Suspend save mid-battle** restarts that fight from its beginning rather than resuming mid-turn.
 - **Side quests:** Act I seals each dungeon behind two town quests; Act II has one required quest per kingdom plus two optional ones (kingdom blessings); Act III has the portal-key quests plus five optional "last preparations" quests (Milestones 24, 26, 28a, 29).
@@ -1159,11 +1159,11 @@ Verdance is never corrupted but evolves across the game:
 |---|---|
 | **D-pad / Left Stick** | Move character |
 | **A** | Interact / Talk / Confirm |
-| **B** | Open main menu / Cancel |
-| **X** | Open inventory |
+| **B** | Hold to run (Milestone 32) / Cancel |
+| **X** | Open inventory (not built: Items is in the pause menu) |
 | **Y** | Open world map |
-| **Start** | Pause menu |
-| **Select** | Formation menu (swap rows outside battle) |
+| **Start** | Pause menu (the only way to open it since 32) |
+| **Select** | Formation menu (swap rows outside battle; built in 32a) |
 
 ### Battle
 
@@ -1179,7 +1179,7 @@ Verdance is never corrupted but evolves across the game:
 
 A always confirms, B always cancels — consistent across exploration and battle.
 
-**Keyboard (for PC development), built in Milestone 17c:** arrows or WASD = D-pad, Z / Enter / Space = A, X / Esc / Backspace = B, C = X button, V = Y button, Q / E = L1 / R1, Tab = Start. **As built in exploration:** B / Start open the pause menu (Equip, Map, Quests, Save); Y or M opens the map; X (inventory) and Select (Formation) aren't bound, since those screens don't exist (rows are swapped in battle).
+**Keyboard (for PC development), built in Milestone 17c:** arrows or WASD = D-pad, Z / Enter / Space = A, X / Esc / Backspace = B, C = X button, V = Y button, Q / E = L1 / R1, Tab = Start, F = Select. **As built in exploration (Milestone 32):** Start / Tab opens the pause menu; holding B (X / Esc) runs; Select / F opens Formation; Y or M opens the map; X (inventory) isn't bound - Items lives in the pause menu. **In battle:** Auto is a command (B stops it); battle speed 1x-3x is in Settings.
 
 ---
 

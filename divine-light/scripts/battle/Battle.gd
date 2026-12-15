@@ -349,9 +349,18 @@ var _counter_note := ""          # "X counters! Y takes N!" when a counter lande
 var _frank_helps := false
 var _frank_healed := false
 var _victory := false
+# Auto (Milestone 32d, Cory: a command): every hero repeats their last action
+# each round until B stops it. _last: member -> {action, skill, target}, kept
+# from each round as it starts resolving.
+var _auto := false
+var _last: Dictionary = {}
+var _auto_tag := Label.new()  # "AUTO - B: stop" on the battlefield while Auto runs
 
 
 func _ready() -> void:
+	# Battle speed (Settings, 32d): the whole battle runs faster - animations,
+	# effects, message timers. Sound is unaffected. Reset in _exit_tree.
+	Engine.time_scale = float(Settings.battle_speed)
 	_option_labels = action_menu.get_children()
 	_party = GameManager.party
 	for member: Combatant in _party:
@@ -359,6 +368,11 @@ func _ready() -> void:
 	add_child(_cursor)
 	command_window.add_child(_scroll_hint)
 	add_child(_advance_hint)
+	_auto_tag.text = "AUTO  B: stop"
+	_auto_tag.position = Vector2(4, 100)
+	_auto_tag.modulate = Color(0.91, 0.77, 0.35)
+	_auto_tag.visible = false
+	add_child(_auto_tag)
 	_setup_background()
 	_setup_party_window()
 	_enemies = _generate_encounter()
@@ -383,6 +397,10 @@ func _ready() -> void:
 	_begin_selection()
 	if _frank_helps:
 		_frank_blinding_vial()
+
+
+func _exit_tree() -> void:
+	Engine.time_scale = 1.0
 
 
 ## Frank's opening move (from the design doc): a blinding vial that leaves the
@@ -949,8 +967,21 @@ func _process(delta: float) -> void:
 		return  # dialogue over the battle (Frank's revelation, 28c) owns the buttons
 	match state:
 		State.SELECTING:
-			_handle_menu_input()
+			if _auto:
+				if Input.is_action_just_pressed("cancel"):
+					_stop_auto()
+					action_menu.visible = true
+					_open_main_menu()
+					message_label.text = ""
+				elif not _acting:
+					_message_timer -= delta
+					if Input.is_action_just_pressed("confirm") or _message_timer <= 0.0:
+						_auto_round()
+			else:
+				_handle_menu_input()
 		State.RESOLVING:
+			if _auto and Input.is_action_just_pressed("cancel"):
+				_stop_auto()  # this round plays out; the menu comes back after it
 			if not _acting:
 				_message_timer -= delta
 				if Input.is_action_just_pressed("confirm") or _message_timer <= 0.0:
@@ -1157,23 +1188,88 @@ func _confirm_action() -> void:
 
 func _confirm_main() -> void:
 	var member: Combatant = _party[_selecting_index]
-	match _menu_cursor:
-		0: _enter_targeting("attack", {})
-		1:
+	match _menu_options[_menu_cursor]:
+		"Attack": _enter_targeting("attack", {})
+		"Skill":
 			if member.silence_rounds > 0:
 				Sfx.play("menu_cancel")
 				message_label.text = "%s is silenced - no skills this turn!" % member.display_name
 				return
 			_open_skill_menu(member)
-		2: _open_item_menu()
-		3:
+		"Item": _open_item_menu()
+		"Defend":
 			member.queued_action = "defend"
 			_advance_selection()
-		4:
+		"Auto": _start_auto()
+		"Swap Row":
 			member.queued_action = "swap_row"
 			_advance_selection()
-		5:
+		"Run":
 			_attempt_escape()
+
+
+## Auto (32d): whoever hasn't chosen yet this round repeats their last action,
+## and so does everyone in every round after, until B.
+func _start_auto() -> void:
+	_auto = true
+	_auto_tag.visible = true
+	Sfx.play("menu_confirm")
+	for i in _party.size():
+		if _party[i].is_alive() and not _chosen[i]:
+			_auto_fill(_party[i])
+			_chosen[i] = true
+	_begin_resolving()
+
+
+func _stop_auto() -> void:
+	_auto = false
+	_auto_tag.visible = false
+	Sfx.play("menu_cancel")
+	command_title.text = ""
+
+
+func _auto_round() -> void:
+	for i in _party.size():
+		if _party[i].is_alive():
+			_auto_fill(_party[i])
+			_chosen[i] = true
+	_begin_resolving()
+
+
+## A member's action for an Auto round: their last one, if it still makes
+## sense - a skill they can pay for and aren't silenced from, Defend - else
+## Attack. Items and Swap Row are never repeated (they'd empty the bag or
+## flip the row every round); targets that fell are re-picked when the
+## action runs, as usual.
+func _auto_fill(member: Combatant) -> void:
+	var last: Dictionary = _last.get(member, {})
+	var action: String = last.get("action", "attack")
+	var skill: Dictionary = last.get("skill", {})
+	if action == "skill":
+		var have: int = member.mp if skill.get("cost_type", "mp") == "mp" else member.qi
+		if member.silence_rounds > 0 or have < int(skill.get("cost", 0)) or skill.get("effect", "") == "switch_stance":
+			action = "attack"
+	elif action != "defend":
+		action = "attack"
+	member.queued_action = action
+	member.queued_skill = skill if action == "skill" else {}
+	member.queued_target = int(last.get("target", -1)) if action == last.get("action", "") else -1
+	if action == "attack" and (member.queued_target < 0 or member.queued_target >= _enemies.size() or not _enemies[member.queued_target].is_alive()):
+		member.queued_target = _first_alive_enemy()
+
+
+func _first_alive_enemy() -> int:
+	for i in _enemies.size():
+		if _enemies[i].is_alive():
+			return i
+	return 0
+
+
+## Each round's choices, for Auto to repeat.
+func _remember_actions() -> void:
+	for member: Combatant in _party:
+		if member.is_alive() and member.queued_action != "":
+			_last[member] = {"action": member.queued_action, "skill": member.queued_skill, "target": member.queued_target}
 
 
 func _attempt_escape() -> void:
@@ -1250,7 +1346,7 @@ func _row_mult(attacker: Combatant, defender: Combatant, ranged: bool = false) -
 
 func _open_main_menu() -> void:
 	_menu_state = MenuState.MAIN
-	_menu_options = ["Attack", "Skill", "Item", "Defend", "Swap Row", "Run"]
+	_menu_options = ["Attack", "Skill", "Item", "Defend", "Auto", "Swap Row", "Run"]
 	_menu_cursor = 0
 	_list_scroll = 0
 	_update_menu()
@@ -1486,6 +1582,13 @@ func _begin_selection() -> void:
 		_selecting_index = 0
 		_end_battle(false)
 		return
+	if _auto:
+		# The next Auto round starts from _process once this message has had
+		# its time (starting it here would run inside the current turn).
+		action_menu.visible = false
+		command_title.text = "Auto"
+		_frank_check_potion()
+		return
 	action_menu.visible = true
 	_open_main_menu()
 	message_label.text = ""
@@ -1493,6 +1596,7 @@ func _begin_selection() -> void:
 
 
 func _begin_resolving() -> void:
+	_remember_actions()
 	state = State.RESOLVING
 	_party_acting = -1
 	_menu_state = MenuState.MAIN
@@ -3326,7 +3430,7 @@ func _update_menu() -> void:
 
 ## Silence (20c) greys out Skill in the main menu.
 func _option_disabled(idx: int) -> bool:
-	if _menu_state != MenuState.MAIN or idx != 1 or _selecting_index >= _party.size():
+	if _menu_state != MenuState.MAIN or _menu_options[idx] != "Skill" or _selecting_index >= _party.size():
 		return false
 	return _party[_selecting_index].silence_rounds > 0
 

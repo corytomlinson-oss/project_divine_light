@@ -22,13 +22,13 @@ offset_bottom = 176.0
 offset_left = 244.0
 offset_top = 4.0
 offset_right = 316.0
-offset_bottom = 82.0
+offset_bottom = 102.0
 
 [node name="Options" type="VBoxContainer" parent="CommandWindow"]
 offset_left = 8.0
 offset_top = 4.0
 offset_right = 68.0
-offset_bottom = 74.0
+offset_bottom = 94.0
 theme_override_constants/separation = 0
 
 [node name="Items" type="Label" parent="CommandWindow/Options"]
@@ -39,6 +39,9 @@ text = "  Magic"
 
 [node name="Equip" type="Label" parent="CommandWindow/Options"]
 text = "  Equip"
+
+[node name="Formation" type="Label" parent="CommandWindow/Options"]
+text = "  Formation"
 
 [node name="Status" type="Label" parent="CommandWindow/Options"]
 text = "  Status"
@@ -51,6 +54,9 @@ text = "  Quests"
 
 [node name="Save" type="Label" parent="CommandWindow/Options"]
 text = "  Save"
+
+[node name="Settings" type="Label" parent="CommandWindow/Options"]
+text = "  Settings"
 
 [node name="Close" type="Label" parent="CommandWindow/Options"]
 text = "  Close"

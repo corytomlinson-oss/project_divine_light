@@ -21,7 +21,10 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 
-func _process(delta: float) -> void:
+func _process(scaled_delta: float) -> void:
+	# Real time: battles run Engine.time_scale at the battle speed (32d), and
+	# menu repeat shouldn't speed up with them.
+	var delta := scaled_delta / maxf(Engine.time_scale, 0.01)
 	for action in DIRECTIONS:
 		_fired[action] = false
 		if Input.is_action_just_pressed(action):

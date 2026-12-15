@@ -30,6 +30,13 @@ The game writes a balance log for every session. Claude pulls it off the Retroid
 - [ ] **Back where you were (NEW):** after a fight that starts on ice, a burning floor, or in flood water, you're put back on that spot, not at the floor's entrance.
 - [ ] **Statuses end with the battle (NEW):** a hero poisoned or stunned as the last enemy falls no longer starts the next fight that way.
 
+## 1c. Comfort and speed (Milestone 32, NEW)
+
+- [ ] **Run (NEW):** hold B on the map to run at double speed. The pause menu is on **Start** only now. Does running feel right? Do you miss B for the menu?
+- [ ] **Formation (NEW):** Select on the map, or Formation in the pause menu. A (or left / right) moves a hero between the front and back row, free. The line at the bottom says what the row changes for that hero.
+- [ ] **Settings (NEW):** in the pause menu and on the title screen: music volume, sound volume, text speed (Slow / Normal / Fast / Instant), battle speed (1x / 2x / 3x). They stay set between sessions. Which speeds do you end up using?
+- [ ] **Auto (NEW):** a battle command under Defend. Everyone repeats their last action every round (items and Swap Row become Attack, and a skill you can't pay for becomes Attack). B stops it; the round finishes, then the menu comes back. Useful for ordinary fights?
+
 ## 2. On the Retroid Pocket 6
 
 - [ ] **Buttons:** every menu, battle, and cutscene uses A to confirm and B to go back. Anything that feels backwards?

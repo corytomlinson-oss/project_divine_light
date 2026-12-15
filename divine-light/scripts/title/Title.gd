@@ -29,6 +29,14 @@ func _ready() -> void:
 		$Menu/Options.move_child(resume, 0)
 		$Menu.offset_top -= 10
 		_options = $Menu/Options.get_children()
+	# Settings (32b) under Continue.
+	var settings := Label.new()
+	settings.name = "Settings"
+	settings.text = "  Settings"
+	$Menu/Options.add_child(settings)
+	$Menu.offset_bottom += 10
+	$Menu/Options.offset_bottom += 10
+	_options = $Menu/Options.get_children()
 	_can_continue = GameManager.any_save_exists()
 	if not _can_continue:
 		$Menu/Options/Continue.modulate = Color(0.5, 0.5, 0.58)
@@ -46,6 +54,7 @@ func _process(_delta: float) -> void:
 		match _options[_index].name:
 			"Resume": _resume()
 			"NewGame": _new_game()
+			"Settings": _settings()
 			"Continue":
 				if _can_continue:
 					_continue()
@@ -61,6 +70,14 @@ func _new_game() -> void:
 	_cursor.target = null
 	await Cutscene.play(INTRO)
 	Transition.change_scene(CLASS_SELECT)
+
+
+func _settings() -> void:
+	_busy = true
+	Sfx.play("menu_confirm")
+	await SettingsScreen.open(self).closed
+	await get_tree().process_frame  # don't re-read the closing press
+	_busy = false
 
 
 func _resume() -> void:

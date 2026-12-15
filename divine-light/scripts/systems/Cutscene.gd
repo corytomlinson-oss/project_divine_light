@@ -19,7 +19,7 @@ extends CanvasLayer
 
 signal finished
 
-const TEXT_SPEED := 45.0  # characters per second while typing
+const TEXT_SPEED := 45.0  # characters per second at "Normal" (Settings.TEXT_CPS rules now)
 const WALK_SPEED := 64.0  # px/s: a deliberate cutscene walk (the player runs at 96)
 const LINES_PER_PAGE := 3
 const TEXT_WIDTH := 296.0
@@ -421,7 +421,8 @@ func _say(speaker: String, text: String) -> void:
 				_text_label.visible_characters = page.length()
 				await get_tree().process_frame  # don't let this press also turn the page
 				break
-			shown += TEXT_SPEED * get_process_delta_time()
+			var cps: float = Settings.text_cps()  # the Settings screen's text speed (32b)
+			shown = float(page.length()) if cps <= 0.0 else shown + cps * get_process_delta_time()
 			_text_label.visible_characters = mini(page.length(), int(shown))
 		_arrow.more_below = true
 		while not Input.is_action_just_pressed("confirm"):

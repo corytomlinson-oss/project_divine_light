@@ -8,7 +8,7 @@ extends CanvasLayer
 # battle, 2026-12-06), Equip (the Milestone 15 screen, which reopens this menu when it
 # closes), Map (MapScreen, over this menu), Quests (QuestLog, 24), Save (22a: only on the overworld -
 # never in a dungeon) and Close.
-# The natural home for Formation and Items later.
+# Formation and Settings (Milestone 32) open their own screens over this one.
 
 const CLASS_TITLES := {
 	"Vael": "Templar",
@@ -64,7 +64,7 @@ func _ready() -> void:
 	_cursor.target = _options[_index]
 	# Gold under the commands (Milestone 20a).
 	var gold_box := Panel.new()
-	gold_box.position = Vector2(244, 84 if not can_save else 94)
+	gold_box.position = Vector2(244, 104 if not can_save else 114)
 	gold_box.size = Vector2(72, 18)
 	add_child(gold_box)
 	var gold := Label.new()
@@ -91,6 +91,8 @@ func _process(_delta: float) -> void:
 			"Items": _open_field("items")
 			"Magic": _open_field("magic")
 			"Equip": _open_equip()
+			"Formation": _open_formation()
+			"Settings": _open_settings()
 			"Status": _open_status()
 			"Map": _open_map()
 			"Quests": _open_quests()
@@ -133,6 +135,30 @@ func _open_field(mode: String) -> void:
 		_add_party_row(GameManager.party[i], 5.0 + i * ROW_H)
 	set_process(true)
 	_opened_frame = Engine.get_process_frames()  # don't re-read the closing press
+
+
+## Formation and Settings (Milestone 32a / 32b). Formation changes rows, so
+## the party summary is rebuilt after it.
+func _open_formation() -> void:
+	set_process(false)
+	await FormationScreen.open(self).closed
+	_rebuild_party()
+	set_process(true)
+	_opened_frame = Engine.get_process_frames()  # don't re-read the closing press
+
+
+func _open_settings() -> void:
+	set_process(false)
+	await SettingsScreen.open(self).closed
+	set_process(true)
+	_opened_frame = Engine.get_process_frames()  # don't re-read the closing press
+
+
+func _rebuild_party() -> void:
+	for child in _party_window.get_children():
+		child.queue_free()
+	for i in GameManager.party.size():
+		_add_party_row(GameManager.party[i], 5.0 + i * ROW_H)
 
 
 func _open_quests() -> void:

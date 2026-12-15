@@ -28,6 +28,7 @@ func _ready() -> void:
 			_streams[sound_name] = load(path)
 	for i in VOICES:
 		var p := AudioStreamPlayer.new()
+		p.bus = &"Sound"  # Settings' sound volume (32b)
 		add_child(p)
 		_players.append(p)
 

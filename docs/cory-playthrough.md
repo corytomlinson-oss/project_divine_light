@@ -124,6 +124,11 @@ The last three recolors, redrawn at your request. A little bigger than regular e
 - [ ] **Cutpurse (NEW):** on the ravine road: a hooded thief with a red scarf over his face, a knife held low and the shopkeeper's strongbox under his arm.
   - ![Cutpurse](../previews/m33/cutpurse.png)
 
+## 1i. The bestiary (Milestone 34, NEW)
+
+- [ ] **Bestiary (NEW):** a new page in the pause menu (Start, then Bestiary). Every enemy in the order you meet them, "???" until you've fought it. Each entry shows the monster's battle sprite, its HP, how many you've defeated, where it lives, what it's weak or immune to and what it does. Up / Down move through the list, L1 / R1 jump a page, Left / Right scroll a long entry. Your existing save fills in what it proves you've fought (bosses and side-quest monsters you've beaten, and the enemies of every area you've explored), so it won't start empty. Anything wrong or missing in an entry?
+  - ![Bestiary](../previews/m34/bestiary.png)
+
 ## 2. On the Retroid Pocket 6
 
 - [ ] **Buttons:** every menu, battle, and cutscene uses A to confirm and B to go back. Anything that feels backwards?

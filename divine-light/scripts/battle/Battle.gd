@@ -385,6 +385,7 @@ func _ready() -> void:
 		"scaled": true,  # HP / ATK already include party and area scaling
 	}))
 	BalanceLog.battle_start(_party, _enemies)
+	Bestiary.record(_enemies)  # Milestone 34
 	var boss_fight: bool = _enemies.any(func(e: Combatant) -> bool: return e.is_boss)
 	var vorath_fight: bool = _enemies.any(func(e: Combatant) -> bool: return e.display_name == "Vorath")
 	Music.play("vorath" if vorath_fight else ("boss" if boss_fight else "battle"), "battle")  # Vorath's own theme (30)
@@ -2981,6 +2982,7 @@ It swallows its knights and grows stronger!" % [enemy.display_name, ability_name
 ## sprites and list rows. Summoned enemies give no XP.
 func _summon(summoner: Combatant, group: Array) -> void:
 	summoner.last_summon_turn = summoner.turns_taken
+	Bestiary.record_win(_enemies)  # the fallen leave the list here, so count them now
 	_enemies = _enemies.filter(func(e: Combatant) -> bool: return e.is_alive())
 	for data: Dictionary in group:
 		# At most one more enemy than party members, like random fights
@@ -2992,6 +2994,7 @@ func _summon(summoner: Combatant, group: Array) -> void:
 		add.xp_reward = 0
 		_enemies.append(add)
 		BalanceLog.add_fighter(add)
+		Bestiary.record([add])
 	for sprite: CanvasItem in _enemy_sprites:
 		if sprite != null:
 			sprite.queue_free()
@@ -3353,6 +3356,7 @@ func _end_battle(victory: bool) -> void:
 			if total_xp > 0:
 				BalanceLog.xp("auto-win" if _auto_won else "battle", total_xp, member, level_before)
 		BalanceLog.battle_end("auto-win" if _auto_won else "won", _party, total_xp, total_gold)
+		Bestiary.record_win(_enemies)
 		_update_ui()
 		Music.stop(0.3)
 		Sfx.play("victory")

@@ -22,13 +22,13 @@ offset_bottom = 176.0
 offset_left = 244.0
 offset_top = 4.0
 offset_right = 316.0
-offset_bottom = 102.0
+offset_bottom = 112.0
 
 [node name="Options" type="VBoxContainer" parent="CommandWindow"]
 offset_left = 8.0
 offset_top = 4.0
 offset_right = 68.0
-offset_bottom = 94.0
+offset_bottom = 104.0
 theme_override_constants/separation = 0
 
 [node name="Items" type="Label" parent="CommandWindow/Options"]
@@ -51,6 +51,9 @@ text = "  Map"
 
 [node name="Quests" type="Label" parent="CommandWindow/Options"]
 text = "  Quests"
+
+[node name="Bestiary" type="Label" parent="CommandWindow/Options"]
+text = "  Bestiary"
 
 [node name="Save" type="Label" parent="CommandWindow/Options"]
 text = "  Save"

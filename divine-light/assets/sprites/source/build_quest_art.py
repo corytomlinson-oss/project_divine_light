@@ -31,23 +31,8 @@ def recolor(src: str, dst: str, swaps: dict) -> None:
     print("wrote", dst)
 
 
-# Grey Fang: ash-pale fur, blood-red glow instead of the Unraveling's violet.
-recolor("blighted_wolf", "grey_fang", {
-    "#4c4846": "#5c6068", "#767064": "#8e949e", "#a49c8a": "#cdd1d8",
-    "#aa50dc": "#c8303c", "#dc96ff": "#ff7a6e",
-})
-# Wreck Ghoul: moss-rotted clothes, sickly skin, red eyes.
-recolor("corrupted_farmer", "wreck_ghoul", {
-    "#526078": "#45603a", "#343e54": "#2c4027", "#969caa": "#8fa47a",
-    "#967858": "#8a9a6a", "#c4a458": "#a8b47a",
-    "#aa50dc": "#c8303c", "#dc96ff": "#ff7a6e",
-})
-# Cutpurse: a plain leather-clad thief with a red scarf, not a Guild shadow.
-recolor("shadow_thief", "cutpurse", {
-    "#403c4e": "#5e4632", "#221e2a": "#3a2a1e", "#5c566c": "#7c6248",
-    "#366448": "#9a2e2e",
-    "#aa50dc": "#e4bc56", "#dc96ff": "#fff0a8",
-})
+# The three hunt targets (Grey Fang, Wreck Ghoul, Cutpurse) were recolors made
+# here; they're hand-placed since Milestone 33: build_act1_hunts.py.
 
 # ---------------------------------------------------------------- props
 PALETTE = {

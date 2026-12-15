@@ -57,6 +57,8 @@ var story_flags: Dictionary = {}
 # key items they hand out (name -> true). Both saved.
 var quests: Dictionary = {}
 var key_items: Dictionary = {}
+# The bestiary (Milestone 34): enemy name -> {"hp", "defeated"}; see Bestiary.gd.
+var bestiary: Dictionary = {}
 # A quest hunt in progress: the HUNTS id, so the overworld can settle it on
 # the way back (won: the step's done; fled: it's still out there).
 var pending_hunt: String = ""
@@ -146,6 +148,7 @@ func start_new_game(cls: String) -> void:
 	story_flags = {}
 	quests = {}
 	key_items = {}
+	bestiary = {}
 	pending_hunt = ""
 	dungeon_floor = 0
 	pending_boss_id = ""
@@ -246,6 +249,7 @@ func _save_data() -> Dictionary:
 		"story_flags": story_flags.duplicate(),
 		"quests": quests.duplicate(),
 		"key_items": key_items.keys(),
+		"bestiary": bestiary.duplicate(true),
 		"dungeon_floor": dungeon_floor,
 		"scene": current_scene_path,
 		"location": location_name(current_location),
@@ -392,6 +396,11 @@ func _apply(parsed: Dictionary) -> void:
 	key_items.clear()
 	for item_name in parsed.get("key_items", []):
 		key_items[String(item_name)] = true
+	bestiary.clear()
+	var save_bestiary: Dictionary = parsed.get("bestiary", {})
+	for enemy_name in save_bestiary:
+		var entry: Dictionary = save_bestiary[enemy_name]
+		bestiary[String(enemy_name)] = {"hp": int(entry.get("hp", 0)), "defeated": int(entry.get("defeated", 0))}
 	pending_hunt = ""
 	dungeon_floor = int(parsed.get("dungeon_floor", 0))
 	pending_boss_id = ""
@@ -407,6 +416,8 @@ func _apply(parsed: Dictionary) -> void:
 	autosave_pending = false
 	battle_snapshot = {}
 	arrival = ""
+	if not parsed.has("bestiary"):
+		Bestiary.backfill()  # a save from before Milestone 34: what it proves was fought
 	party_loaded.emit()
 
 

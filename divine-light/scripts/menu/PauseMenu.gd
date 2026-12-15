@@ -6,7 +6,7 @@ extends CanvasLayer
 # (process_mode Always in the scene). Left: a party summary, FF-style. Right:
 # commands - Items / Magic (FieldMenu: potions and healing spells out of
 # battle, 2026-12-06), Equip (the Milestone 15 screen, which reopens this menu when it
-# closes), Map (MapScreen, over this menu), Quests (QuestLog, 24), Save (22a: only on the overworld -
+# closes), Map (MapScreen, over this menu), Quests (QuestLog, 24), Bestiary (34), Save (22a: only on the overworld -
 # never in a dungeon) and Close.
 # Formation and Settings (Milestone 32) open their own screens over this one.
 
@@ -64,7 +64,7 @@ func _ready() -> void:
 	_cursor.target = _options[_index]
 	# Gold under the commands (Milestone 20a).
 	var gold_box := Panel.new()
-	gold_box.position = Vector2(244, 104 if not can_save else 114)
+	gold_box.position = Vector2(244, 114 if not can_save else 124)
 	gold_box.size = Vector2(72, 18)
 	add_child(gold_box)
 	var gold := Label.new()
@@ -96,6 +96,7 @@ func _process(_delta: float) -> void:
 			"Status": _open_status()
 			"Map": _open_map()
 			"Quests": _open_quests()
+			"Bestiary": _open_bestiary()
 			"Save": _save()
 			"Close": _close()
 	elif Input.is_action_just_pressed("cancel") or Input.is_action_just_pressed("pause"):
@@ -113,6 +114,14 @@ func _save() -> void:
 func _open_map() -> void:
 	set_process(false)
 	await MapScreen.open(_player).closed
+	set_process(true)
+	_opened_frame = Engine.get_process_frames()  # don't re-read the closing press
+
+
+## The bestiary (Milestone 34).
+func _open_bestiary() -> void:
+	set_process(false)
+	await BestiaryScreen.open(self).closed
 	set_process(true)
 	_opened_frame = Engine.get_process_frames()  # don't re-read the closing press
 

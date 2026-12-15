@@ -937,12 +937,66 @@ VORATH = dict(
     ],
 )
 
+# The fall of Vorath (Milestone 33): the defeat movie's own track (VorathFall.gd
+# times its shots from these bars). D minor, 160 BPM, 1.5s a bar, 26 bars: the
+# light answers (2), Vorath looms (3), one 3-bar motif per hero - Vael's
+# heroic lift, Ryn's 16th-note flurry, Lyra's wide climb, Silas's staccato -
+# then Frank (5: low and dark under the Unraveling, then F C D as he throws it
+# back), the final strike climbing Bb C D, and a held D major that the freeze
+# frame cuts off at 37.5s. Not meant to loop; the movie stops it.
+VORATH_FALL = dict(
+    bpm=160, peak=0.88, loop_from_bar=0,
+    lead_vol=0.30, arp_vol=0.085, bass_vol=0.44, drum_vol=0.23, lead_duty=0.5,
+    bass_pattern=['R', 'O', 'R', 'O', 'R', 'O', 'F', 'O'],
+    kick=[0, 6, 8, 14], snare=[4, 12], drums_from=2, fills=[4, 7, 10, 13, 16, 21, 24],
+    chords=['Dm', 'Bb',                      # the light
+            'Dm', 'Bb', 'A',                 # Vorath looms
+            'Dm', 'Bb', 'C',                 # Vael
+            'F', 'Gm', 'A',                  # Ryn
+            'Bb', 'Gm', 'A',                 # Lyra
+            'Dm', 'Bb', 'A',                 # Silas
+            'Dm', 'Bb', 'F', 'C', 'D',       # Frank
+            'Bb', 'C', 'D', 'D'],            # the final strike, cut at the freeze
+    lead=[
+        [('A4', 4), ('D5', 4), ('F5', 4), ('A5', 4)],
+        [('A#5', 8), ('C6', 4), ('D6', 4)],
+        [('D5', 2), ('r', 2), ('D5', 2), ('r', 2), ('C#5', 2), ('D5', 2), ('F5', 4)],
+        [('A#4', 2), ('r', 2), ('A#4', 2), ('r', 2), ('A4', 2), ('A#4', 2), ('D5', 4)],
+        [('C#5', 4), ('E5', 4), ('A5', 4), ('C#6', 4)],
+        [('D6', 6), ('A5', 2), ('D6', 4), ('F6', 4)],
+        [('F6', 4), ('D6', 2), ('A#5', 2), ('D6', 4), ('F6', 4)],
+        [('E6', 4), ('G6', 4), ('C6', 4), ('E6', 4)],
+        [('F6', 1), ('E6', 1), ('D6', 1), ('C6', 1), ('A5', 2), ('C6', 2),
+         ('F6', 1), ('E6', 1), ('D6', 1), ('C6', 1), ('A5', 4)],
+        [('G5', 1), ('A#5', 1), ('D6', 1), ('G6', 1), ('F6', 2), ('D6', 2),
+         ('A#5', 1), ('D6', 1), ('G6', 2), ('A6', 4)],
+        [('A6', 2), ('G6', 2), ('E6', 2), ('C#6', 2), ('A5', 2), ('C#6', 2), ('E6', 4)],
+        [('A#5', 4), ('D6', 4), ('F6', 8)],
+        [('G6', 4), ('F6', 4), ('D6', 4), ('A#5', 4)],
+        [('C#6', 4), ('E6', 4), ('A6', 4), ('G6', 2), ('E6', 2)],
+        [('D6', 1), ('r', 1), ('D6', 1), ('r', 1), ('F6', 1), ('r', 1), ('D6', 1), ('r', 1),
+         ('A6', 2), ('r', 2), ('G#6', 2), ('A6', 2)],
+        [('A#5', 1), ('r', 1), ('A#5', 1), ('r', 1), ('D6', 1), ('r', 1), ('A#5', 1), ('r', 1),
+         ('F6', 2), ('r', 2), ('E6', 2), ('F6', 2)],
+        [('E6', 2), ('C#6', 2), ('A5', 2), ('C#6', 2), ('E6', 2), ('G6', 2), ('A6', 4)],
+        [('D5', 16)],
+        [('F5', 8), ('D5', 8)],
+        [('A5', 4), ('C6', 4), ('F6', 8)],
+        [('G6', 4), ('E6', 4), ('C6', 4), ('E6', 4)],
+        [('F#6', 4), ('A6', 4), ('D7', 8)],
+        [('D6', 2), ('F6', 2), ('A#6', 4), ('D6', 2), ('F6', 2), ('A#6', 4)],
+        [('E6', 2), ('G6', 2), ('C7', 4), ('E6', 2), ('G6', 2), ('C7', 4)],
+        [('F#6', 2), ('A6', 2), ('D7', 2), ('F#6', 2), ('A6', 2), ('D7', 2), ('D7', 4)],
+        [('D7', 16)],
+    ],
+)
+
 TRACKS = {'battle': BATTLE, 'overworld': OVERWORLD, 'dungeon': DUNGEON, 'boss': BOSS, 'intro': INTRO,
           'town': TOWN, 'monastery': MONASTERY, 'observatory': OBSERVATORY, 'guild': GUILD,
           'finale': FINALE,
           'tundra': TUNDRA, 'desert': DESERT, 'coast': COAST,
           'citadel': CITADEL, 'sanctum': SANCTUM, 'fortress': FORTRESS,
-          'reach': REACH, 'maw': MAW, 'vorath': VORATH}
+          'reach': REACH, 'maw': MAW, 'vorath': VORATH, 'vorath_fall': VORATH_FALL}
 
 
 if __name__ == '__main__':

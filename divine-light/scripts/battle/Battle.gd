@@ -3105,17 +3105,34 @@ func _frank_revelation(vorath: Combatant) -> void:
 	vorath.atk += 20
 	vorath.int_stat += 20
 	var area: Node = get_node_or_null("PartyArea")
-	if area != null and ResourceLoader.exists("res://assets/sprites/frank_frames.tres"):
-		_frank_sprite = AnimatedSprite2D.new()
-		_frank_sprite.sprite_frames = load("res://assets/sprites/frank_frames.tres")
-		_frank_sprite.flip_h = true
-		_frank_sprite.play(&"idle_side")
-		_frank_sprite.position = _party_home(0) + Vector2(-30, 8)
-		_frank_sprite.modulate = Color(1.3, 1.25, 1.1)
+	if area != null:
+		_frank_sprite = _make_faranoth_sprite()
+		_frank_sprite.position = _party_home(0) + Vector2(-38, 8)
 		area.add_child(_frank_sprite)
 		_fx.impact({"impact": "pillar", "palette": "holy", "size": 14.0}, [_frank_sprite])
 	Sfx.play("holy")
 	_fx.flash(Color(1, 1, 0.85), 0.8, 0.6)
+
+
+## Frank's true form (Milestone 33): Faranoth's own 32x48 two-frame sheet
+## (assets/sprites/source/build_faranoth.py), flipped to face the enemies and
+## lifted so his hem floats level with the heroes' feet.
+func _make_faranoth_sprite() -> AnimatedSprite2D:
+	var tex: Texture2D = load("res://assets/sprites/faranoth.png")
+	var w := int(tex.get_width() / 2.0)
+	var frames := SpriteFrames.new()
+	frames.set_animation_speed(&"default", 2.0)
+	for f in 2:
+		var atlas := AtlasTexture.new()
+		atlas.atlas = tex
+		atlas.region = Rect2(f * w, 0, w, tex.get_height())
+		frames.add_frame(&"default", atlas)
+	var sprite := AnimatedSprite2D.new()
+	sprite.sprite_frames = frames
+	sprite.flip_h = true
+	sprite.offset = Vector2(0, -(tex.get_height() - 32) / 2.0)
+	sprite.play(&"default")
+	return sprite
 
 
 ## Frank fights on his own (the doc's three skills): Blessing when the party

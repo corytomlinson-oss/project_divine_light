@@ -103,6 +103,16 @@ The Act III enemies of the Blighted Reach and the Maw, the Hollow Custodian (the
 - [ ] **Grave Robber (NEW):** Silas's side quest: a hunched ghoul in a tattered cloak, a shovel over his shoulder, a lantern held out and a string of stolen lockets.
   - ![Grave Robber](../previews/m33/grave_robber.png)
 
+## 1g. Frank's true form, the fall's music, a shorter epilogue (Milestone 33, NEW)
+
+The rest of Milestone 33. These three are things to look at (and listen to) when you reach the end; the picture shows the first.
+
+- [ ] **Frank's true form in battle (NEW):** when Frank reveals himself in Vorath's third phase he now stands beside the party as Faranoth (halo, wings of light, his beard and the green and red of his old clothes, merchant's scales), matching his look in the defeat movie. F10 on any map doesn't show this one; it's in the fight itself.
+  - ![Faranoth](../previews/m33/faranoth.png)
+- [ ] **The defeat movie's own music (NEW):** a new fast track instead of Vorath's battle theme: a beat for each hero's shot, dark under the Unraveling, lifting as Frank throws it back, climbing through the final strike and cutting off at the freeze frame. F10 on any map previews the movie.
+- [ ] **The shorter epilogue (NEW):** ~32 s instead of ~60: the three kingdoms at dawn (the skylines drift now), the four walking home to Verdance while Frank walks into the light, then the title, credits and The End. The void shot was cut, since the defeat movie already ends on it.
+  - ![Epilogue frames](../previews/m33/epilogue.png)
+
 ## 2. On the Retroid Pocket 6
 
 - [ ] **Buttons:** every menu, battle, and cutscene uses A to confirm and B to go back. Anything that feels backwards?
@@ -166,9 +176,9 @@ The expected levels are 14 to 21.
 
 ## 6. The ending
 
-- [ ] **The new defeat movie** (the four strike, Frank's celestial form, Vorath shatters). It plays its stand-in music for now; its own track is still to be made.
+- [ ] **The new defeat movie** (the four strike, Frank's celestial form, Vorath shatters), on its own track now.
 - [ ] **The farewell scene** with Frank.
-- [ ] **The epilogue:** this is still the old, slow ~60 s one, due to be cut to ~30 s. Note anything you'd want in or out.
+- [ ] **The epilogue:** cut to ~32 s (see 1g). Note anything you'd want in or out.
 - [ ] **After the credits:** the post-game save continues in the cleansed world, and Frank's stall is an echo. Does that feel like a good ending state?
 
 ## 7. Bugs and odd moments

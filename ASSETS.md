@@ -362,11 +362,11 @@ Code-made like the Act I assets; the enemy sprites are recolors of Act I enemies
 ## Act III (Milestone 28, stand-ins until 30)
 
 - [x] **Reach tileset** (`reach_tiles.png`: ash, dead trees, cracked road, portal arch, chasms, bones) and its **restored** version for after the ending (`reach_tiles_restored.png`, playtest pass) and **Blighted Maw tileset** (`maw_tiles.png`, 8 columns; ice / fire / water in 5 / 6 / 7)
-- [x] **Enemies (recolors):** Null Sentinel, Unraveled Soul, Entropy Shade, Architect's Thrall, Hollow Custodian, and the 29 hunts Oathbreaker and Grave Robber (Vorath was a recolor until 30) (`sprites/source/build_act2_enemies.py`)
+- [x] **Enemies:** Null Sentinel (32x40), Unraveled Soul and Entropy Shade (24x32), Architect's Thrall (40x40), Hollow Custodian (48x48), and the 29 hunts Oathbreaker and Grave Robber (40x40): hand-placed since Milestone 33 batch 3 (`sprites/source/build_act3_enemies.py`); recolors before that (Vorath was a recolor until 30)
 - [x] **Battle backgrounds:** reach, maw
 - [x] Music: `reach`, `maw`, `vorath` (the final battle) — Milestone 30
 - [x] **Hand-placed Vorath** (64x64, `sprites/source/build_act3_bosses.py`) — Milestone 30
-- [ ] Hand-placed sprites for the regular Act III enemies, the Hollow Custodian and the Oathbreaker / Grave Robber hunts (recolors for now)
+- [x] Hand-placed sprites for the regular Act III enemies, the Hollow Custodian and the Oathbreaker / Grave Robber hunts (Milestone 33 batch 3)
 - [ ] Frank's true form (his revelation reuses his sprite with a glow)
 - [x] **Set forms** (2026-10-25, Cory's request): a full walk sheet per hero per set (12), 24x32 frames, escalating by act (`sprites/source/build_set_forms.py` -> `<hero>_<set>_walk.png`)
 

@@ -113,15 +113,7 @@ print("wrote sand_viper", sheet.size)
 
 # Act II side-quest hunts (26)
 
-# Act III (28a; README "The Blighted Maw") - void-touched stand-ins until 30
-ramp_recolor("void_sentinel", "null_sentinel", (20, 16, 28), (150, 140, 170), glow=(220, 150, 255))
-ramp_recolor("corrupted_scholar", "unraveled_soul", (40, 20, 60), (200, 170, 240), glow=(255, 255, 255))
-ramp_recolor("shade_wisp", "entropy_shade", (10, 6, 20), (110, 80, 150), glow=(220, 150, 255))
-ramp_recolor("cursed_paladin", "architect's_thrall", (24, 10, 36), (160, 110, 200), glow=(255, 120, 200))
-ramp_recolor("hollow_warden", "hollow_custodian", (30, 26, 36), (170, 160, 180), glow=(220, 150, 255))
-
-# Act III side-quest hunts (29)
-ramp_recolor("cursed_paladin", "oathbreaker", (16, 16, 22), (150, 150, 170), glow=(255, 120, 200))
-ramp_recolor("cutpurse", "grave_robber", (40, 36, 34), (180, 170, 150), glow=(220, 150, 255))
+# Act III's enemies, the Hollow Custodian and the Act III hunts (28a, 29) are
+# hand-placed since Milestone 33 batch 3: build_act3_enemies.py
 
 # (Vorath is hand-placed since Milestone 30: build_act3_bosses.py)

@@ -84,6 +84,25 @@ The Act II mini-bosses (now bigger, like the Act I wardens), the Ice Knight and 
 - [ ] **Reef Horror (NEW):** the Selavon side quest: a coral-grown mound with one great eye, a jagged mouth and tentacles, one raised to strike.
   - ![Reef Horror](../previews/m33/reef_horror.png)
 
+## 1f. New enemy art, batch 3 (Milestone 33, NEW)
+
+The Act III enemies of the Blighted Reach and the Maw, the Hollow Custodian (the portal key's frame) and the two Act III side-quest monsters. Same as before: check off the ones you like, mark any you'd change as **Issue** with a note.
+
+- [ ] **Unraveled Soul (NEW):** what the Maw makes of a hero: a hollow hooded figure coming apart into loose threads below the waist, a broken half-halo and a blackened holy sword.
+  - ![Unraveled Soul](../previews/m33/unraveled_soul.png)
+- [ ] **Entropy Shade (NEW):** a teardrop of shadow with a void hole in the middle that drinks your MP; blue motes of stolen mana drift around it.
+  - ![Entropy Shade](../previews/m33/entropy_shade.png)
+- [ ] **Null Sentinel (NEW):** a construct of floating void stone with hovering fists and a prism eye that changes color as it picks which elements to shrug off.
+  - ![Null Sentinel](../previews/m33/null_sentinel.png)
+- [ ] **Architect's Thrall (NEW):** the elite: a towering knight in violet-black plate etched with glowing lines, a compass-ring halo and a great iron maul.
+  - ![Architect's Thrall](../previews/m33/architects_thrall.png)
+- [ ] **Hollow Custodian (NEW):** the portal key fight: an empty suit of grey ceremonial armor leaking dust, two violet lights in its hood, the key's black ring on its back and a lantern-staff burning void-violet.
+  - ![Hollow Custodian](../previews/m33/hollow_custodian.png)
+- [ ] **Oathbreaker (NEW):** Vael's side quest: a fallen Nordveil knight in cracked grey plate, a torn blue tabard, a broken oath-chain on his wrist and a snapped sword still raised.
+  - ![Oathbreaker](../previews/m33/oathbreaker.png)
+- [ ] **Grave Robber (NEW):** Silas's side quest: a hunched ghoul in a tattered cloak, a shovel over his shoulder, a lantern held out and a string of stolen lockets.
+  - ![Grave Robber](../previews/m33/grave_robber.png)
+
 ## 2. On the Retroid Pocket 6
 
 - [ ] **Buttons:** every menu, battle, and cutscene uses A to confirm and B to go back. Anything that feels backwards?

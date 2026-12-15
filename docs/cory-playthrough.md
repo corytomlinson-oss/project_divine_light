@@ -11,22 +11,21 @@ The game writes a balance log for every session. Claude pulls it off the Retroid
 - [ ] **Get the new build.** Plug in the Retroid and ask Claude to install it, or run `adb install -r build/divine_light.apk` from the project folder.
 - [ ] **New game or Continue:** your saves live on the device. A new game tests the whole story; Continue picks up where you left off.
 - **Auto-win, if a fight drags:** hold **L1 + R1** and press **Select** (F3 on a keyboard). Note it here whenever you use it. Needing to skip is feedback too.
-- **Buttons follow the printed labels:** A confirms, B cancels, X opens items in battle, Y defends (and opens the map outside battle), Start pauses.
+- **Buttons follow the printed labels:** A confirms, B cancels, X opens items in battle, Y defends (and opens the map outside battle). On the map, Start opens the pause menu, holding B runs, and Select opens Formation.
 
-## 1. The four fixes from your first playthrough (NEW)
+## 1. Fixes from your first playthrough
 
-- [ ] **Selling (NEW):** in any shop, press left or right to switch between Buy and Sell. Items sell for half the lowest price any shop asks for them. Gear that no shop sells, like set pieces, gets a value from its stats. Are the prices fair?
-- [ ] **Items and Magic outside battle (NEW):** the pause menu now starts with **Items** and **Magic**. Use a Potion, an Ether, an Elixir, or a Phoenix Feather on someone, and cast Holy Light, or Ryn's Vital Touch if he has Qi. The game refuses rather than wastes a potion on someone at full HP. Clear?
-- [ ] **A failed Run costs the round (NEW):** when Run fails, nobody in the party acts and every enemy gets a turn. Fair, or too harsh?
-- [ ] **Act II side quests open on arrival (NEW):** in Nordveil, Duskara, and Selavon, the two optional quests are offered the first time you reach the town, before the boss. Their givers (the woodcutter, the weaver, the sailor) are out in the bad weather now too. The hunts were tuned for after the boss, so expect them to be tougher if you do them first. Too tough?
+- [ ] **Selling:** in any shop, press left or right to switch between Buy and Sell. Items sell for half the lowest price any shop asks for them. Gear that no shop sells, like set pieces, gets a value from its stats. Are the prices fair?
+- [ ] **Items and Magic outside battle:** the pause menu now starts with **Items** and **Magic**. Use a Potion, an Ether, an Elixir, or a Phoenix Feather on someone, and cast Holy Light, or Ryn's Vital Touch if he has Qi. The game refuses rather than wastes a potion on someone at full HP. Clear?
+- [ ] **A failed Run costs the round:** when Run fails, nobody in the party acts and every enemy gets a turn. Fair, or too harsh?
+- [ ] **Act II side quests open on arrival:** in Nordveil, Duskara, and Selavon, the two optional quests are offered the first time you reach the town, before the boss. Their givers (the woodcutter, the weaver, the sailor) are out in the bad weather now too. The hunts were tuned for after the boss, so expect them to be tougher if you do them first. Too tough?
 
-- [ ] **Half as many dungeon fights (NEW):** your logs showed a fight every 5 to 6 seconds in dungeons, and you ran from 81 of 113 in Act II. Now they come about half as often and give 1.5x XP and gold. Better? Still too many, or too few?
-- [ ] **Tougher bosses (NEW):** the Act II and III bosses and stair guards have 40% more HP and 10% more attack (Vorath 20% more HP). Every boss so far fell in 3 to 8 rounds with the party above 75% HP. The First Mate and the Drowned Admiral are your first test. Note how many rounds they take and how close it gets.
+- [ ] **Half as many dungeon fights:** your logs showed a fight every 5 to 6 seconds in dungeons, and you ran from 81 of 113 in Act II. Now they come about half as often and give 1.5x XP and gold. (The 2026-12-14 build fixed this for Act II and the Maw, which were still using Act I's spacing.) Better? Still too many, or too few?
+- [ ] **Tougher bosses:** the Act II and III bosses and stair guards have 40% more HP and 10% more attack (Vorath 20% more HP). Every boss so far fell in 3 to 8 rounds with the party above 75% HP. The First Mate and the Drowned Admiral are your first test. Note how many rounds they take and how close it gets.
 
 ## 1b. Fixes from the 2026-12-14 code review (NEW)
 
 - [ ] **Saving at an inn (bug #4, NEW):** stay at an inn and save, pressing A a few extra times on the way. You should pay once, see one save screen, and be able to walk afterwards. (Extra A presses during the inn's black screen used to start more stays and stack save screens, which left the game paused.)
-- [ ] **Fewer dungeon fights, for real this time (NEW):** last week's change only partly reached Act II and the Maw; they were still using Act I's spacing. Fights there should now feel noticeably further apart.
 - [ ] **Back where you were (NEW):** after a fight that starts on ice, a burning floor, or in flood water, you're put back on that spot, not at the floor's entrance.
 - [ ] **Statuses end with the battle (NEW):** a hero poisoned or stunned as the last enemy falls no longer starts the next fight that way.
 
@@ -36,6 +35,33 @@ The game writes a balance log for every session. Claude pulls it off the Retroid
 - [ ] **Formation (NEW):** Select on the map, or Formation in the pause menu. A (or left / right) moves a hero between the front and back row, free. The line at the bottom says what the row changes for that hero.
 - [ ] **Settings (NEW):** in the pause menu and on the title screen: music volume, sound volume, text speed (Slow / Normal / Fast / Instant), battle speed (1x / 2x / 3x). They stay set between sessions. Which speeds do you end up using?
 - [ ] **Auto (NEW):** a battle command under Defend. Everyone repeats their last action every round (items and Swap Row become Attack, and a skill you can't pay for becomes Attack). B stops it; the round finishes, then the menu comes back. Useful for ordinary fights?
+
+## 1d. New enemy art, batch 1 (Milestone 33, NEW)
+
+The 11 regular Act II enemies are hand-drawn now instead of recolored Act I monsters. Each picture shows both animation frames, large, and then the enemy in a real battle. Check off the ones you like; for any you'd change, tap it, mark it **Issue**, and say what's off. You'll also meet them in Nordveil, Duskara and Selavon on the Retroid.
+
+- [ ] **Frost Wraith (NEW):** a hooded frost shroud with cold eyes and an icy claw (Northern Tundra, Frozen Citadel).
+  - ![Frost Wraith](../previews/m33/frost_wraith.png)
+- [ ] **Corrupted Knight (NEW):** black iron armor, a horned helm with a violet visor, sword and tower shield (Tundra, Citadel).
+  - ![Corrupted Knight](../previews/m33/corrupted_knight.png)
+- [ ] **Tundra Troll (NEW):** a hunched brute in a fur mantle with tusks and an ice-crusted club (Tundra).
+  - ![Tundra Troll](../previews/m33/tundra_troll.png)
+- [ ] **Blizzard Hawk (NEW):** a white hawk mid-swoop (Tundra).
+  - ![Blizzard Hawk](../previews/m33/blizzard_hawk.png)
+- [ ] **Dust Golem (NEW):** sandstone blocks around a burning rune, sand trickling out (Duskara Wastes, Sunken Sanctum).
+  - ![Dust Golem](../previews/m33/dust_golem.png)
+- [ ] **Scorched Mage (NEW):** a smouldering robe with fire in its palm (Wastes, Sanctum).
+  - ![Scorched Mage](../previews/m33/scorched_mage.png)
+- [ ] **Dune Marauder (NEW):** a veiled raider with a scimitar and a loot sack (Wastes).
+  - ![Dune Marauder](../previews/m33/dune_marauder.png)
+- [ ] **Sea Specter (NEW):** a drowned sailor's ghost with kelp and a sea-green lantern (Selavon Coast, Drowned Fortress).
+  - ![Sea Specter](../previews/m33/sea_specter.png)
+- [ ] **Coral Brute (NEW):** a coral-grown hulk with a giant pincer (Coast, Fortress).
+  - ![Coral Brute](../previews/m33/coral_brute.png)
+- [ ] **Tidal Witch (NEW):** kelp hair, a shell crown and a driftwood staff with a sea orb (Coast, Fortress).
+  - ![Tidal Witch](../previews/m33/tidal_witch.png)
+- [ ] **Storm Gull (NEW):** a gull with lightning crackling along its wings (Coast).
+  - ![Storm Gull](../previews/m33/storm_gull.png)
 
 ## 2. On the Retroid Pocket 6
 

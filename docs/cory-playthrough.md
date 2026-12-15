@@ -89,14 +89,13 @@ The expected levels are 14 to 21.
 - [ ] **The five optional quests** (one per hero plus the Verdance archivist). The best accessories in the game.
 - [ ] **Vorath, phase 1 and 2:** in phase 2 he is immune to one element each turn, rotating, and the battle log names it.
 - [ ] **Vorath, phase 3 and Frank's revelation:** Frank joins, acts after every Vorath turn, and the Final Unraveling counts down 4 turns. Tense, or unfair?
-- [ ] **Frank's true name** is still the placeholder "Faranoth". Want a different one?
+- [ ] **Vorath's difficulty:** how many rounds did the whole fight take, what level was the party, and how close did it get (anyone KO'd, HP at the end)? Too easy, about right, too hard? The balance log records it too.
 
 ## 6. The ending
 
 - [ ] **The new defeat movie** (the four strike, Frank's celestial form, Vorath shatters). It plays its stand-in music for now; its own track is still to be made.
 - [ ] **The farewell scene** with Frank.
 - [ ] **The epilogue:** this is still the old, slow ~60 s one, due to be cut to ~30 s. Note anything you'd want in or out.
-- [ ] **The credits text.** Anything to add or change?
 - [ ] **After the credits:** the post-game save continues in the cleansed world, and Frank's stall is an echo. Does that feel like a good ending state?
 
 ## 7. Bugs and odd moments

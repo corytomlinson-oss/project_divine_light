@@ -541,6 +541,32 @@ const AREA_SCALE: Dictionary = {
 	"reach": Vector2(2.4, 1.8), "blighted_maw": Vector2(2.4, 1.8),
 }
 
+# The highest party level each area is tuned for (the curve in CLAUDE.md:
+# Act I ends ~7, Nordveil 7-9, Duskara 9-11, Selavon 11-13, the Reach 14-16,
+# the Maw 16-21). A party this many levels above it finds the area's random
+# fights coming half as often (2026-12-15, Cory: outleveled areas get quieter).
+# The escapes aren't listed: you're always on level there.
+const AREA_LEVEL: Dictionary = {
+	"overworld": 7, "cathedral": 7, "monastery": 7, "observatory": 7, "guild": 7,
+	"tundra": 9, "frozen_citadel": 9,
+	"desert": 11, "sunken_sanctum": 11,
+	"coast": 13, "drowned_fortress": 13,
+	"reach": 16, "blighted_maw": 21,
+}
+const OUTLEVEL_MARGIN := 3
+
+
+## True when the party's average level is OUTLEVEL_MARGIN or more above what
+## the area (a floor id is fine) is tuned for.
+static func outleveled(location: String, party: Array) -> bool:
+	var area: String = GameManager.base_location(location)
+	if not AREA_LEVEL.has(area) or party.is_empty():
+		return false
+	var total := 0
+	for member in party:
+		total += member.level
+	return float(total) / party.size() >= int(AREA_LEVEL[area]) + OUTLEVEL_MARGIN
+
 const ENCOUNTER_TABLES: Dictionary = {
 	"overworld": FOREST_ENCOUNTERS,
 	"cathedral": CATHEDRAL_ENCOUNTERS,

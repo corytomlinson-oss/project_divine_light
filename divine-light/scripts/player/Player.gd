@@ -10,7 +10,7 @@ const CAPTIVE_ATLAS_COORDS := Vector2i(3, 0)
 var _moving: bool = false
 var _sliding: bool = false  # on ice (25b): carried along, no input, until it ends
 var _target: Vector2
-var _steps_to_encounter: int = 0
+var _steps_to_encounter: float = 0.0
 ## "down" / "up" / "left" / "right". Left has no art of its own - it plays the
 ## "side" animations (drawn facing right) with flip_h.
 var _facing: String = "down"
@@ -271,8 +271,10 @@ func _check_encounter() -> void:
 	# A guard, hunt target or boss this step already started its own scene.
 	if Cutscene.is_playing() or Transition.is_busy():
 		return
-	_steps_to_encounter -= 1
-	if _steps_to_encounter <= 0:
+	# A running step counts half (2026-12-15): running covers ground twice as
+	# fast, and counting it whole made fights come twice as often per second.
+	_steps_to_encounter -= 0.5 if (Input.is_action_pressed("cancel") and not _sliding) else 1.0
+	if _steps_to_encounter <= 0.0:
 		_reset_encounter_counter()
 		# Caught wading in flood water (25d): the enemies are quicker.
 		GameManager.battle_in_water = map_root.has_method("is_wading") and map_root.is_wading(_tile_map.local_to_map(position))
@@ -311,7 +313,9 @@ func _reset_encounter_counter() -> void:
 	var steps := Vector2i(10, 20)
 	if map_root != null and map_root.has_method("encounter_steps"):
 		steps = map_root.encounter_steps()
-	_steps_to_encounter = randi_range(steps.x, steps.y)
+	# An area the party has outleveled is quieter: twice the steps (2026-12-15).
+	var mult := 2 if EnemyData.outleveled(GameManager.current_location, GameManager.party) else 1
+	_steps_to_encounter = randi_range(steps.x, steps.y) * mult
 
 
 ## Directly repositions the player, bypassing the tile-to-tile tween. For a

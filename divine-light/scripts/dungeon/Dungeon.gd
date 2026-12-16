@@ -774,9 +774,12 @@ func encounter_steps() -> Vector2i:
 	# Halved 2026-12-06: Cory's device logs showed a fight every ~5-6 s of
 	# walking and 81 of 113 Act II dungeon fights fled. Each fight here gives
 	# DUNGEON_XP_MULT x XP and gold (Battle._end_battle) to keep the pace.
+	# Spaced out again 2026-12-15 (Act II 28-44 -> 40-60, the Maw 24-40 ->
+	# 36-54): on the Drowned Fortress Cory still met a fight every 6-13 s and
+	# fled 21 of 30.
 	if kingdom in Kingdoms.ORDER:
-		return Vector2i(28, 44)
-	return Vector2i(24, 40) if kingdom == "maw" else Vector2i(20, 36)  # the Maw: 2026-10-29 too
+		return Vector2i(40, 60)
+	return Vector2i(36, 54) if kingdom == "maw" else Vector2i(20, 36)  # the Maw: 2026-10-29 too
 
 
 ## Once per dungeon, the moment it becomes safe.

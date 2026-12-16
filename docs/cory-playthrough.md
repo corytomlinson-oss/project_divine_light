@@ -129,6 +129,12 @@ The last three recolors, redrawn at your request. A little bigger than regular e
 - [ ] **Bestiary (NEW):** a new page in the pause menu (Start, then Bestiary). Every enemy in the order you meet them, "???" until you've fought it. Each entry shows the monster's battle sprite, its HP, how many you've defeated, where it lives, what it's weak or immune to and what it does. Up / Down move through the list, L1 / R1 jump a page, Left / Right scroll a long entry. Your existing save fills in what it proves you've fought (bosses and side-quest monsters you've beaten, and the enemies of every area you've explored), so it won't start empty. Anything wrong or missing in an entry?
   - ![Bestiary](../previews/m34/bestiary.png)
 
+## 1j. Fewer random fights (from your Act II logs, NEW)
+
+- [ ] **Running doesn't bring fights faster (NEW):** holding B to run now counts each step as half toward the next random fight, so fights come about as often per minute whether you walk or run.
+- [ ] **More room between dungeon fights (NEW):** Act II dungeons now give 40-60 steps between random fights (was 28-44), the Blighted Maw 36-54 (was 24-40). Does the Maw feel right, too busy or too empty?
+- [ ] **Areas you've outleveled go quiet (NEW):** once your party's average level is 3 or more above what an area is built for, its random fights come half as often (Act I areas from level 10, Nordveil 12, Duskara 14, Selavon 16, the Reach 19, the Maw 24). Going back through old areas should feel calm.
+
 ## 2. On the Retroid Pocket 6
 
 - [ ] **Buttons:** every menu, battle, and cutscene uses A to confirm and B to go back. Anything that feels backwards?

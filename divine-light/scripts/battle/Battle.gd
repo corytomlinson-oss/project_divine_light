@@ -328,8 +328,16 @@ var _immune_hit := false
 # The Vorath fight (28c)
 # Act II / III bosses and guards: (HP, ATK) on top of AREA_SCALE (2026-12-06).
 # Vorath gets less HP: his phase 3 is a 4-turn race against the Unraveling.
+# Raised 2026-12-18 (Cory's Act III log: 9 rounds at level 19, nobody KO'd, he
+# dealt less than the Drowned Admiral and the Unraveling reached 1/4): HP
+# 1.2 -> 1.38 (+15%), ATK 1.1 -> 1.32 (+20%), and his INT +20% too
+# (VORATH_SPELL; other bosses' INT isn't toughened).
 const BOSS_TOUGHEN := Vector2(1.4, 1.1)
-const VORATH_TOUGHEN := Vector2(1.2, 1.1)
+const VORATH_TOUGHEN := Vector2(1.38, 1.32)
+const VORATH_SPELL := 1.2
+# Bosses shrug off stuns for this many of their own turns after losing one
+# (2 until 2026-12-18: with four heroes who stun, a boss lost every third turn).
+const BOSS_STUN_GUARD := 3
 # Random fights inside dungeons, which come half as often since 2026-12-06.
 const DUNGEON_XP_MULT := 1.5
 const UNRAVEL_TURNS := 4  # Vorath turns in phase 3 before the Final Unraveling lands
@@ -516,6 +524,8 @@ func _build_enemy(data: Dictionary) -> Combatant:
 			var tough: Vector2 = VORATH_TOUGHEN if e.display_name == "Vorath" else BOSS_TOUGHEN
 			e.max_hp = roundi(e.max_hp * tough.x)
 			e.atk = roundi(e.atk * tough.y)
+			if e.display_name == "Vorath":
+				e.int_stat = roundi(e.int_stat * VORATH_SPELL)
 	e.int_stat = roundi(e.int_stat * scale.y)  # from the kit, so always
 	e.hp = e.max_hp
 	return e
@@ -1665,8 +1675,8 @@ func _execute_next_turn() -> void:
 			# Bosses can't be stun-locked (found in the 2026-10-24 playtest:
 			# Pressure Point / Garrote / the ultimates kept Vorath frozen in
 			# phase 1): after losing a turn they shrug off stuns for their
-			# next two turns, and a phase change still happens on time.
-			combatant.stun_guard = 2
+			# next BOSS_STUN_GUARD turns, and a phase change still happens on time.
+			combatant.stun_guard = BOSS_STUN_GUARD
 			var note := _check_boss_phase_transition(combatant)
 			if note != "":
 				await _play_boss_phase_change(combatant)
@@ -1767,10 +1777,12 @@ func _execute_party_turn(member: Combatant) -> void:
 		message_label.text += "
 " + _counter_note
 	for e: Combatant in _enemies:
-		if e.is_boss and e.is_stunned and e.stun_guard > 0 and e.is_alive():
+		# Vorath can't be stunned at all (2026-12-18: he lost 3 of 9 turns).
+		var unstunnable := e.display_name == "Vorath"
+		if e.is_boss and e.is_stunned and (e.stun_guard > 0 or unstunnable) and e.is_alive():
 			e.is_stunned = false
 			e.stun_rounds = 0
-			message_label.text += "\n%s resists the stun!" % e.display_name
+			message_label.text += ("\n%s can't be stunned!" if unstunnable else "\n%s resists the stun!") % e.display_name
 			_update_ui()
 	_skill_element = ""
 	_actor = null

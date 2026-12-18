@@ -135,6 +135,14 @@ The last three recolors, redrawn at your request. A little bigger than regular e
 - [ ] **More room between dungeon fights (NEW):** Act II dungeons now give 40-60 steps between random fights (was 28-44), the Blighted Maw 36-54 (was 24-40). Does the Maw feel right, too busy or too empty?
 - [ ] **Areas you've outleveled go quiet (NEW):** once your party's average level is 3 or more above what an area is built for, its random fights come half as often (Act I areas from level 10, Nordveil 12, Duskara 14, Selavon 16, the Reach 19, the Maw 24). Going back through old areas should feel calm.
 
+## 1k. A harder Vorath (from your Act III log, NEW)
+
+Your saves in slots 1 and 2 are at the Threshold (level 17), before the Maw, so you can replay the last dungeon and fight him again.
+
+- [ ] **Vorath can't be stunned (NEW):** stuns used to cost him 3 of his 9 turns. Now the battle log says "Vorath can't be stunned!" and he keeps acting.
+- [ ] **Vorath hits harder and lasts longer (NEW):** 20% more damage from his attacks and spells, 15% more HP. In your fight nobody went down and the Final Unraveling only reached 1 of 4. Note the rounds, KOs, and how far the countdown gets.
+- [ ] **Bosses resist stuns longer (NEW):** after a stun, every boss and stair guard now shrugs off stuns for 3 of its own turns (was 2), so it loses at most one turn in four. Do Act II and III bosses still feel about right?
+
 ## 2. On the Retroid Pocket 6
 
 - [ ] **Buttons:** every menu, battle, and cutscene uses A to confirm and B to go back. Anything that feels backwards?

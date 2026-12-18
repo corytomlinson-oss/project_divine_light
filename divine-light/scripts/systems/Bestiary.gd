@@ -77,7 +77,8 @@ const WHERE := {
 
 # What the kit can't say: mechanics that live in Battle.gd.
 const NOTES := {
-	"Vorath": ["Phase 2: immune to a different element every turn.",
+	"Vorath": ["Can't be stunned.",
+			"Phase 2: immune to a different element every turn.",
 			"Phase 3: begins the Final Unraveling - four turns to finish him."],
 	"Mimic": ["Looks just like a chest. Two teeth poke out of the seam."],
 }

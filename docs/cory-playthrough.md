@@ -143,6 +143,10 @@ Your saves in slots 1 and 2 are at the Threshold (level 17), before the Maw, so 
 - [ ] **Vorath hits harder and lasts longer (NEW):** 20% more damage from his attacks and spells, 15% more HP. In your fight nobody went down and the Final Unraveling only reached 1 of 4. Note the rounds, KOs, and how far the countdown gets.
 - [ ] **Bosses resist stuns longer (NEW):** after a stun, every boss and stair guard now shrugs off stuns for 3 of its own turns (was 2), so it loses at most one turn in four. Do Act II and III bosses still feel about right?
 
+## 1l. Exit on the title screen (NEW)
+
+- [ ] **Exit (NEW):** the last option on the title screen closes the game. A suspended game is kept, so Resume is still there next time.
+
 ## 2. On the Retroid Pocket 6
 
 - [ ] **Buttons:** every menu, battle, and cutscene uses A to confirm and B to go back. Anything that feels backwards?

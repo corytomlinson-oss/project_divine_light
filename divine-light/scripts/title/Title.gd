@@ -29,13 +29,14 @@ func _ready() -> void:
 		$Menu/Options.move_child(resume, 0)
 		$Menu.offset_top -= 10
 		_options = $Menu/Options.get_children()
-	# Settings (32b) under Continue.
-	var settings := Label.new()
-	settings.name = "Settings"
-	settings.text = "  Settings"
-	$Menu/Options.add_child(settings)
-	$Menu.offset_bottom += 10
-	$Menu/Options.offset_bottom += 10
+	# Settings (32b) and Exit (Cory, 2026-12-28) under Continue.
+	for option: String in ["Settings", "Exit"]:
+		var label := Label.new()
+		label.name = option
+		label.text = "  " + option
+		$Menu/Options.add_child(label)
+		$Menu.offset_bottom += 10
+		$Menu/Options.offset_bottom += 10
 	_options = $Menu/Options.get_children()
 	_can_continue = GameManager.any_save_exists()
 	if not _can_continue:
@@ -55,6 +56,7 @@ func _process(_delta: float) -> void:
 			"Resume": _resume()
 			"NewGame": _new_game()
 			"Settings": _settings()
+			"Exit": _exit()
 			"Continue":
 				if _can_continue:
 					_continue()
@@ -78,6 +80,15 @@ func _settings() -> void:
 	await SettingsScreen.open(self).closed
 	await get_tree().process_frame  # don't re-read the closing press
 	_busy = false
+
+
+## Closes the game. A suspended game stays suspended: only Resume uses it up.
+func _exit() -> void:
+	_busy = true
+	Sfx.play("menu_confirm")
+	Music.stop(0.4)
+	await Transition.fade_out(0.4)
+	get_tree().quit()
 
 
 func _resume() -> void:

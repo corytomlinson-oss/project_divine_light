@@ -642,3 +642,6 @@ How it was tested: a data cross-check of every enemy, item, shop, quest giver, c
 - **Vorath:** `VORATH_TOUGHEN` (1.2, 1.1) -> (1.38, 1.32) = +15% HP, +20% ATK; new `VORATH_SPELL` 1.2 on his INT (other bosses' INT isn't toughened). In the Maw: 16560 HP, ATK 190, INT 155 (were 14400 / 158 / 130).
 - **Every boss resists stuns for 3 of its own turns after losing one** (`BOSS_STUN_GUARD`, was 2): at most one lost turn in four instead of three. Cory's call, knowing it touches the Act II bosses he called about right.
 - **Playthrough length** (the save's clock): 4 h 29 min. Logged: Act I ~65 min (level 8), Act II ~2 h (16), Act III ~1 h (19).
+
+## Exit on the title screen (2026-12-28, Cory's request)
+- **Last in the list, no "are you sure?":** nothing can be lost on the title, and up from the top option wraps straight to it. A short fade, then the game quits. An unused suspend save is left alone, so Resume is still offered next time.

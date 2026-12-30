@@ -137,6 +137,22 @@ Direct USB deployment lets you test builds on the device instantly.
 
 ---
 
+## Step 9 — Send a Build to the Retroid Without a Cable
+
+Builds reach the Retroid through the Handheld Store on the mini PC. USB debugging is still used for logs and saves.
+
+1. Raise `version/code` in `divine-light/export_presets.cfg` and `config/version` in `divine-light/project.godot`.
+2. From the repo folder, export and publish:
+
+   ```bash
+   godot --headless --path divine-light --export-debug Android ../build/divine_light.apk
+   python ../../business/handheld-marketplace/scripts/publish.py divine-light build/divine_light.apk "What's new"
+   ```
+
+3. On the Retroid, open the store and update Divine Light.
+
+---
+
 ## Verification Checklist
 
 Before starting development, confirm each of the following:

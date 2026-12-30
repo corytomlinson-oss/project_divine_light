@@ -147,6 +147,11 @@ Your saves in slots 1 and 2 are at the Threshold (level 17), before the Maw, so 
 
 - [ ] **Exit (NEW):** the last option on the title screen closes the game. A suspended game is kept, so Resume is still there next time.
 
+## 1m. Send logs (NEW)
+
+- [ ] **At home:** Settings (title screen or pause menu) -> Send logs. It says how many it sent.
+- [ ] **Away from home, or with Wi-Fi off:** it says it can't reach the store within a few seconds, and the logs go the next time you send from home.
+
 ## 2. On the Retroid Pocket 6
 
 - [ ] **Buttons:** every menu, battle, and cutscene uses A to confirm and B to go back. Anything that feels backwards?

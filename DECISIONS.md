@@ -645,3 +645,8 @@ How it was tested: a data cross-check of every enemy, item, shop, quest giver, c
 
 ## Exit on the title screen (2026-12-28, Cory's request)
 - **Last in the list, no "are you sure?":** nothing can be lost on the title, and up from the top option wraps straight to it. A short fade, then the game quits. An unused suspend save is left alone, so Resume is still offered next time.
+
+## Send logs (2026-12-30, Cory's request)
+- **In Settings, not its own menu entry:** Settings opens from both the title and the pause menu, and the title menu stays short. Debug builds only.
+- **Only when asked, and only if the store answers** (Cory takes the Retroid on trips): a 4 second check that it's really the store, not a hotel's sign-in page. Otherwise nothing is sent and the logs are kept.
+- **Input waits while sending**, so the screen can't be closed halfway.

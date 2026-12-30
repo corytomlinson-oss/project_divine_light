@@ -10,7 +10,7 @@ Retro SNES-style turn-based RPG for the Retroid Pocket 6 (Android). Godot 4.7, G
 
 Cory updates the game on the Retroid from the Handheld Store, without a cable. **When a change is finished and tested, publish a build without being asked.** Don't stop at "built", and don't wait for the Retroid to be plugged in.
 
-1. Raise the version: `version/code` in `divine-light/export_presets.cfg` (it stayed at 1 for every build up to v0.34.3, so the next is 2), and `config/version` in `divine-light/project.godot`. **`version/code` must go up every time**, or the store refuses the build.
+1. Raise the version: `version/code` in `divine-light/export_presets.cfg` (2 = v0.35.0), and `config/version` in `divine-light/project.godot`. **`version/code` must go up every time**, or the store refuses the build.
 2. Export from the committed code, not from half-finished work: `godot --headless --path divine-light --export-debug Android ../build/divine_light.apk`
 3. Publish: `python ../../business/handheld-marketplace/scripts/publish.py divine-light build/divine_light.apk "What's new"`. Run it from the main clone in `c:\vs_workspace\games`. The note is what Cory reads on the update.
 4. Tell Cory the version is in the store and what to try.
@@ -18,26 +18,13 @@ Cory updates the game on the Retroid from the Handheld Store, without a cable. *
 - It goes live at once, over Cory's real save. Old saves must load in the new build, so test that before publishing whenever the save format changes.
 - Always publish the debug build. It has the same signing key as the installed copy; a different key would mean an uninstall, which deletes the save.
 - If publishing fails, tell Cory what it said. The store runs on the mini PC (`http://homehub.local:8090`); see `docs/PROTOTYPE.md` in the handheld-marketplace repo.
-- A cable is still needed for copying saves, and for balance logs until the game can send them (next section).
+- A cable is still needed for copying saves, but not for balance logs (next section).
 
 ## Playtest logs: send them through the store
 
-The game should have a "Send logs" option so Cory can send logs from the Retroid without a cable. **It isn't built yet**; Cory will ask for it. `BalanceLog` already writes one `session_*.jsonl` per play session in `user://balance_logs`.
+**Built in v0.35.0:** Settings -> Send logs (title screen and pause menu; debug builds only). `SettingsScreen._send_logs()` calls `scripts/systems/store_logs.gd`, a copy of `godot/store_logs.gd` in the handheld-marketplace repo: change it there first, then copy it here. `BalanceLog` writes one `session_*.jsonl` per play session in `user://balance_logs`.
 
-**Sending, in the game:**
-1. Copy `c:/vs_workspace/business/handheld-marketplace/godot/store_logs.gd` into `divine-light/scripts/systems`.
-2. Set `permissions/internet=true` in `divine-light/export_presets.cfg`. Without it, Android blocks sending.
-3. Add the option to the title or pause menu, in debug builds only (`OS.is_debug_build()`), and show the line it returns:
-
-```gdscript
-var logs := StoreLogs.new()
-add_child(logs)
-status.text = "Sending..."
-status.text = await logs.send("divine-light", "user://balance_logs")
-logs.queue_free()
-```
-
-It sends only logs that are new or have grown, and only when the player picks it. The game must stay fully playable offline. Never put the store's publish key in the game.
+It first checks that the store itself answers (4 seconds at most). **Cory takes the Retroid on trips, where the mini PC can't be reached:** then nothing is sent and every log is kept for later. It sends only logs that are new or have grown (`user://sent_logs.json` remembers), and only when the player picks it. The game must stay fully playable offline. Never put the store's publish key in the game.
 
 **Reading, on this PC:**
 ```
@@ -85,6 +72,7 @@ The API itself is `PUT http://192.168.4.106:8090/api/v1/logs/divine-light/<file 
 - **Encounter pacing (2026-12-15, v0.34.1, from Cory's Act II logs: he fled 21 of 30 fights, one every 6-13 s on the Drowned Fortress, level 15-16 leaving Act II):** a running step counts half (`Player._check_encounter()`), Act II dungeons 40-60 steps / the Maw 36-54 (`Dungeon.encounter_steps()`), and an outleveled area (party average >= `EnemyData.AREA_LEVEL` + 3, `outleveled()`) doubles the steps (`Player._reset_encounter_counter()`). Checklist 1j; details in `DECISIONS.md`. Logs + his saves in `previews/retroid_logs/`.
 - **Vorath + boss stuns (2026-12-18, v0.34.2; Cory finished the game in 4 h 29 min, Vorath fell in 9 rounds at level 19 with no KO, stunned 3 of 9):** Vorath can't be stunned, `VORATH_TOUGHEN` (1.38, 1.32) + `VORATH_SPELL` 1.2 on INT, every boss `BOSS_STUN_GUARD` 3 turns (was 2). Checklist 1k; details in `DECISIONS.md`.
 - **Title screen Exit (2026-12-28, v0.34.3):** `Title._exit()` fades out and quits; the suspend save is kept. Checklist 1l.
+- **Send logs (2026-12-30, v0.35.0):** in Settings; see "Playtest logs" above. First build published to the Handheld Store by this process. Checklist 1m.
 
 **For 31 (the APK), collected from the milestone notes:**
 - `.scene` files aren't Godot resources: add `*.scene` to Export -> Resources -> "Filters to export non-resource files" (19a).
